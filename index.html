@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1020">
+<meta name="color-scheme" content="dark">
+<title>2027 정미년 신년운세</title>
+<style>
+/* ────────────────────────────────────────────────────────────────
+   이 페이지가 무엇일 수 있나
+   (1) 밤하늘에 금빛으로 새긴 24절기 · 12지지 원판
+   (2) 한지에 붓으로 적은 점괘 쪽지
+   (3) 흑칠 상자에 나전으로 박은 팔자
+   고른 것: (1)을 바탕으로 깔고, 그 위에 한지 쪽지(2)를 올린 '심야 명리 원판'
+   바탕: 깊은 먹남색 #0B1020 · 포인트: 금빛 #D4AF6A · 한지 패널 #F9F2E4~#F1E7D2
+   글자: Hahmlet(제목·간지) + Pretendard(본문)
+   ──────────────────────────────────────────────────────────────── */
+:root{
+  --ink:#0B1020;
+  --ink-2:#121A30;
+  --gold:#D4AF6A;
+  --gold-light:#F0D28F;
+  --gold-deep:#A8823F;
+  --cream:#F5EDDD;
+  --paper-ink:#241F17;
+  --paper-sub:#6A5D48;
+  --paper-line:#D5C4A2;
+  --danger:#A8322A;
+  --serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+[hidden]{display:none!important}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.7;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  color-scheme:dark;
+  -webkit-text-size-adjust:100%;
+}
+body.locked{overflow:hidden}
+button,input,select,textarea{font-family:inherit}
+
+/* ── 밤하늘 원판 ── */
+.cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cosmos::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 60% at 50% 0%, rgba(45,62,110,.55) 0%, rgba(11,16,32,0) 62%);
+}
+.cosmos::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 24px 36px, rgba(240,210,143,.32) 50%, transparent 51%),
+    radial-gradient(1px 1px at 150px 94px, rgba(240,210,143,.2) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 84px 190px, rgba(240,210,143,.26) 50%, transparent 51%),
+    radial-gradient(1px 1px at 212px 250px, rgba(240,210,143,.18) 50%, transparent 51%),
+    radial-gradient(1px 1px at 310px 130px, rgba(240,210,143,.22) 50%, transparent 51%);
+  background-size:360px 360px;
+}
+.cosmos svg{
+  position:absolute;top:-170px;left:50%;width:660px;height:660px;
+  transform:translateX(-50%);z-index:1;
+}
+
+/* ── 레이아웃 ── */
+.wrap{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:24px 18px 150px}
+
+.hero{text-align:center;padding:24px 0 14px}
+.seal{
+  width:66px;height:66px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%, #2A3558, #10172B 72%);
+  border:1.5px solid rgba(212,175,106,.75);
+  box-shadow:0 0 0 5px rgba(212,175,106,.08), 0 10px 26px rgba(0,0,0,.45);
+}
+.seal span{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--gold-light);line-height:1}
+.hero h1{
+  font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.01em;
+  margin:0 0 5px;color:#F7EFDD;line-height:1.3;
+}
+.hero-sub{margin:0;font-size:13.5px;color:#B9AE93;letter-spacing:.01em}
+
+/* ── 진행 단계 ── */
+.steps{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin:10px 4px 20px;position:relative;
+}
+.steps::before{
+  content:"";position:absolute;top:11px;left:16.6%;right:16.6%;height:1px;
+  background:linear-gradient(90deg, rgba(212,175,106,.22), rgba(212,175,106,.45), rgba(212,175,106,.22));
+}
+.step{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-size:12px;color:#8E8878;position:relative;z-index:1;
+}
+.step-dot{
+  width:23px;height:23px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(212,175,106,.35);background:var(--ink);
+  font-size:11.5px;font-weight:600;color:#9C9279;font-variant-numeric:tabular-nums;
+}
+.step[data-state="active"]{color:#F0E6CE}
+.step[data-state="active"] .step-dot{
+  background:linear-gradient(135deg,#EBCF91,#C69B52);color:#1B1407;border-color:transparent;
+  box-shadow:0 0 0 4px rgba(212,175,106,.16);
+}
+.step[data-state="done"]{color:#C8B68C}
+.step[data-state="done"] .step-dot{border-color:rgba(212,175,106,.7);color:var(--gold-light)}
+.step[data-state="locked"] .step-dot{border-style:dashed;opacity:.8}
+
+/* ── 한지 패널 ── */
+.paper{
+  position:relative;
+  background:linear-gradient(180deg,#F9F2E4 0%,#F1E7D2 100%);
+  color:var(--paper-ink);
+  border-radius:22px;padding:24px 20px;
+  border:1px solid #CBB78C;
+  box-shadow:0 22px 44px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.6);
+  color-scheme:light;
+}
+.paper::before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(168,130,63,.32);
+  border-radius:16px;pointer-events:none;
+}
+.paper > *{position:relative}
+.paper-title{
+  font-family:var(--serif);font-size:21px;font-weight:700;margin:0 0 6px;
+  color:#2A2218;letter-spacing:-.01em;
+}
+.paper-lead{margin:0 0 18px;font-size:14px;color:var(--paper-sub);line-height:1.65}
+
+/* ── 입력 ── */
+.field{margin-bottom:16px;border:0;padding:0;min-width:0}
+.field label,.field legend{
+  display:block;font-size:13.5px;font-weight:600;color:#5C5039;
+  margin:0 0 7px;padding:0;letter-spacing:.01em;
+}
+.hint{font-weight:500;color:#8E7D5E;font-size:12px;margin-left:4px}
+.req{color:#B23A32}
+.opt{color:#8E7D5E;font-weight:500;font-size:12px;margin-left:4px}
+.paper input[type="text"],.paper input[type="date"],.paper select,.paper textarea{
+  width:100%;border:1px solid var(--paper-line);background:#FFFDF7;color:var(--paper-ink);
+  border-radius:12px;padding:0 14px;font-size:16px;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.paper input[type="text"],.paper input[type="date"],.paper select{height:50px}
+.paper input[type="date"]{-webkit-appearance:none;appearance:none;display:block}
+.paper select{
+  -webkit-appearance:none;appearance:none;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236A5D48' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:15px;
+}
+.paper textarea{padding:12px 14px;line-height:1.6;resize:vertical;min-height:88px}
+.paper input::placeholder,.paper textarea::placeholder{color:#A2947A}
+.paper input:focus,.paper select:focus,.paper textarea:focus{
+  border-color:#A8823F;box-shadow:0 0 0 3px rgba(180,143,74,.22);
+}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{
+  height:50px;border-radius:12px;border:1px solid var(--paper-line);background:#FFFDF7;
+  color:#6A5D48;font-size:16px;font-weight:600;cursor:pointer;transition:.15s;
+}
+.seg-btn[aria-checked="true"]{
+  background:#1B2238;color:#F0D28F;border-color:#1B2238;
+  box-shadow:0 6px 14px -6px rgba(27,34,56,.5);
+}
+.seg-btn:active{transform:scale(.98)}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:54px;padding:12px 16px;border-radius:14px;
+  font-size:16.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;
+  cursor:pointer;border:0;transition:transform .12s ease, box-shadow .15s, opacity .15s;
+  -webkit-user-select:none;user-select:none;text-align:center;
+}
+.btn:active{transform:scale(.975)}
+.btn-gold{
+  background:linear-gradient(135deg,#EFD596 0%,#D2A95F 55%,#B98C43 100%);
+  color:#1E1608;
+  box-shadow:0 10px 22px -10px rgba(201,160,84,.7), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-ghost{background:transparent;border:1px solid rgba(168,130,63,.65);color:#6B5326}
+.btn-ghost-dark{background:transparent;border:1px solid rgba(212,175,106,.45);color:#D9C79E}
+.btn + .btn{margin-top:10px}
+.btn:disabled{opacity:.6;pointer-events:none}
+.btn:focus-visible,.seg-btn:focus-visible,.sheet-close:focus-visible,.teaser-card:focus-visible,.btn-copy:focus-visible{
+  outline:2px solid #E8C57F;outline-offset:2px;
+}
+.form-err{
+  margin:2px 0 12px;padding:10px 12px;border-radius:10px;
+  background:#F8E3DF;color:var(--danger);font-size:13.5px;font-weight:600;
+  border:1px solid #E3B4AC;
+}
+.paper-note{margin:12px 0 0;font-size:12px;color:#8A7C63;text-align:center;line-height:1.55}
+
+/* ── 결과 ── */
+.result-head{margin:26px 4px 14px}
+.result-name{font-family:var(--serif);font-size:24px;margin:0 0 4px;color:#F7EFDD;font-weight:700;line-height:1.35}
+.result-meta{margin:0;font-size:13.5px;color:#A9A28F}
+
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.card-head .paper-title{margin:0}
+.ganji-chip{
+  font-family:var(--serif);font-size:13px;font-weight:700;color:#6B5326;
+  background:rgba(168,130,63,.14);border:1px solid rgba(168,130,63,.4);
+  padding:4px 11px;border-radius:99px;white-space:nowrap;flex:0 0 auto;
+}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
+.pillar{
+  border:1px solid #E0D2B4;border-radius:14px;padding:10px 2px 12px;text-align:center;
+  background:rgba(255,253,247,.6);min-width:0;
+}
+.pillar.is-day{background:rgba(212,175,106,.2);border-color:rgba(168,130,63,.62)}
+.pil-head{font-size:11.5px;font-weight:600;color:#8A7C63;letter-spacing:.02em}
+.pil-god{font-size:11px;color:#7C6E55;margin-top:5px;white-space:nowrap}
+.pil-char{font-family:var(--serif);font-size:33px;font-weight:700;line-height:1.2;margin-top:1px}
+.pil-sub{font-size:11px;color:#8A7C63;margin-top:1px}
+.pil-rule{
+  height:1px;margin:8px 10px;
+  background:repeating-linear-gradient(90deg,#C9B58B 0 3px,transparent 3px 6px);opacity:.85;
+}
+.pillar.is-unknown{display:flex;flex-direction:column;align-items:center}
+.pil-unknown{
+  flex:1;min-height:0;width:100%;display:grid;place-items:center;
+  color:#8A7C63;font-size:12.5px;line-height:1.5;
+}
+.el-wood{color:#2B6A4B}
+.el-fire{color:#B53A31}
+.el-earth{color:#93601F}
+.el-metal{color:#5C6270}
+.el-water{color:#2B5B99}
+.pillar-note{margin:14px 0 0;font-size:12px;color:#8A7C63;line-height:1.55}
+
+.ohaeng-card{margin-top:16px}
+.ohaeng-list{display:flex;flex-direction:column;gap:11px;margin-top:4px}
+.oh-row{display:grid;grid-template-columns:50px 1fr 58px;align-items:center;gap:10px}
+.oh-label{font-size:13.5px;font-weight:600;color:#4C4232;display:flex;align-items:baseline;gap:5px}
+.oh-label .hj{font-family:var(--serif);font-size:16px;font-weight:700}
+.oh-label .hj.wood{color:#2B6A4B}.oh-label .hj.fire{color:#B53A31}.oh-label .hj.earth{color:#93601F}
+.oh-label .hj.metal{color:#5C6270}.oh-label .hj.water{color:#2B5B99}
+.oh-track{height:11px;background:#E5D8BE;border-radius:99px;overflow:hidden}
+.oh-fill{height:100%;border-radius:99px;width:var(--w);animation:growBar .9s cubic-bezier(.2,.8,.2,1) both}
+.oh-fill.wood{background:linear-gradient(90deg,#3C8561,#2B6A4B)}
+.oh-fill.fire{background:linear-gradient(90deg,#D2574D,#B53A31)}
+.oh-fill.earth{background:linear-gradient(90deg,#B9813C,#93601F)}
+.oh-fill.metal{background:linear-gradient(90deg,#7C8494,#5C6270)}
+.oh-fill.water{background:linear-gradient(90deg,#4B7CB8,#2B5B99)}
+.oh-val{font-size:14px;font-weight:700;color:#3B3223;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.oh-val span{font-weight:500;font-size:11.5px;color:#8A7C63;margin-left:2px}
+@keyframes growBar{from{width:0}to{width:var(--w)}}
+
+.master-card{margin-top:16px}
+.master-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.master-emblem{
+  width:64px;height:64px;border-radius:50%;flex:0 0 64px;display:grid;place-items:center;
+  border:2px solid currentColor;background:rgba(255,253,247,.75);
+  font-family:var(--serif);font-size:31px;font-weight:700;
+  box-shadow:inset 0 0 0 4px #F5EDDC, inset 0 0 0 5px rgba(168,130,63,.4);
+}
+.master-label{font-size:12px;color:#8A7C63;margin-bottom:1px}
+.master-title{font-family:var(--serif);font-size:22px;margin:0;color:#2A2218;line-height:1.3}
+.master-title small{font-family:var(--sans);font-size:13px;font-weight:600;color:#7C6E55;margin-left:6px}
+.master-lines p{margin:0 0 8px;font-size:15px;line-height:1.8;color:#332C20;word-break:keep-all}
+.master-lines p:last-child{margin-bottom:0}
+
+/* ── 2027 신년 총운 한눈에 보기 ── */
+.newyear-card{margin-top:16px}
+.ny-box{
+  margin-top:12px;border-radius:16px;padding:18px 16px 16px;
+  background:linear-gradient(135deg,#141C33 0%,#0F1629 100%);
+  border:1px solid rgba(212,175,106,.42);
+  box-shadow:0 12px 22px -14px rgba(15,22,41,.65);
+  color:#EAE3D0;
+}
+.ny-label{font-size:12px;color:#C6A667;font-weight:600;letter-spacing:.02em;margin-bottom:6px}
+.ny-keyword{margin:0 0 8px;font-family:var(--serif);font-size:18px;line-height:1.55;font-weight:700;color:#F7E7C0;word-break:keep-all}
+.ny-summary{margin:0 0 12px;font-size:13.5px;line-height:1.7;color:#C4BDAB;word-break:keep-all}
+.ny-rows{border-top:1px solid rgba(212,175,106,.22);padding-top:4px}
+.ny-row{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid rgba(212,175,106,.14);align-items:flex-start}
+.ny-row:last-child{border-bottom:0;padding-bottom:2px}
+.ny-tag{
+  flex:0 0 64px;font-size:11.5px;font-weight:700;padding:3px 0;border-radius:8px;
+  text-align:center;line-height:1.5;margin-top:1px;white-space:nowrap;
+}
+.ny-tag.money{background:rgba(212,175,106,.18);color:#F0D28F}
+.ny-tag.love{background:rgba(232,140,150,.16);color:#F2B3B9}
+.ny-tag.work{background:rgba(140,180,230,.15);color:#A9CBEF}
+.ny-row p{margin:0;font-size:13.5px;line-height:1.65;color:#E2DBC8;word-break:keep-all}
+.ny-teaser-note{margin:12px 2px 0;font-size:12px;color:#8A7C63;line-height:1.55}
+
+/* ── 잠금 티저 ── */
+.teaser-block{margin-top:30px}
+.teaser-title{
+  font-family:var(--serif);font-size:23px;margin:0 0 4px;color:#F7EFDD;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.teaser-title svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.teaser-sub{margin:0 0 14px;font-size:13.5px;color:#A9A28F;line-height:1.55}
+.teaser-list{display:flex;flex-direction:column;gap:12px}
+.teaser-card{
+  position:relative;border-radius:18px;padding:18px 18px 16px;
+  background:linear-gradient(180deg, rgba(26,35,62,.9), rgba(16,23,44,.9));
+  border:1px solid rgba(212,175,106,.28);
+  cursor:pointer;overflow:hidden;outline:none;
+  transition:transform .12s ease, border-color .15s;
+  -webkit-user-select:none;user-select:none;
+}
+.teaser-card:active{transform:scale(.985)}
+.teaser-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.teaser-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.teaser-ico{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center}
+.teaser-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ti-money{color:#EBCB85}.ti-love{color:#EDA3A9}.ti-work{color:#9CC4EE}
+.teaser-top h4{font-family:var(--serif);font-size:16.5px;margin:0;color:#F4EAD2;font-weight:700;letter-spacing:-.01em;line-height:1.4;word-break:keep-all}
+.lock-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 7px;border-radius:99px;
+  background:rgba(212,175,106,.14);border:1px solid rgba(212,175,106,.42);
+  color:#EBD29A;font-size:11.5px;font-weight:600;flex:0 0 auto;line-height:1.2;
+}
+.lock-pill svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.teaser-lead{margin:0;font-size:14px;color:#E4DCC8;line-height:1.65;word-break:keep-all}
+.teaser-blur{position:relative;margin-top:7px;max-height:82px;overflow:hidden}
+.teaser-blur p{
+  margin:0;font-size:14px;line-height:1.7;color:#C9C1AC;
+  filter:blur(5px);opacity:.72;pointer-events:none;-webkit-user-select:none;user-select:none;
+}
+.teaser-blur::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:58px;
+  background:linear-gradient(180deg, rgba(18,25,46,0) 0%, rgba(18,25,46,.94) 88%);
+}
+.teaser-hint{margin:10px 0 0;font-size:12px;color:#C9A961;display:flex;align-items:center;gap:5px;font-weight:600}
+
+/* ── 가격 · CTA ── */
+.cta-card{margin-top:22px}
+.cta-title{font-family:var(--serif);font-size:22px;margin:0 0 12px;color:#2A2218;font-weight:700;line-height:1.4}
+.cta-list{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr;gap:7px}
+.cta-list li{
+  font-size:13.5px;color:#5C5039;padding:10px 12px 10px 30px;background:rgba(168,130,63,.1);
+  border-radius:10px;position:relative;line-height:1.45;font-weight:600;word-break:keep-all;
+}
+.cta-list li::before{
+  content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;
+  border-radius:50%;background:linear-gradient(135deg,#E3BD77,#B98C43);
+}
+.cta-price{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:14px 2px;border-top:1px dashed #CDBB96;margin-bottom:4px;
+}
+.cta-price span{font-size:14px;color:var(--paper-sub);font-weight:600}
+.cta-price strong{font-family:var(--serif);font-size:27px;color:#2A2218}
+.cta-note{margin:12px 0 0;text-align:center;font-size:12px;color:#8A7C63;line-height:1.55}
+.again-wrap{margin-top:18px}
+.footnote{margin:26px 4px 0;font-size:12px;color:#857F70;line-height:1.7;word-break:keep-all}
+.footnote strong{color:#B9AE93;font-weight:600}
+
+/* ── 하단 고정 CTA ── */
+.sticky-cta{
+  position:fixed;z-index:40;left:0;right:0;bottom:0;
+  padding:14px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(11,16,32,0) 0%, rgba(11,16,32,.92) 36%, #0B1020 100%);
+  pointer-events:none;
+}
+.sticky-cta .btn{pointer-events:auto;max-width:424px;margin:0 auto;min-height:52px;font-size:16px}
+
+/* ── 신청 바텀시트 ── */
+.sheet-backdrop{
+  position:fixed;inset:0;z-index:90;background:rgba(4,7,16,.72);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  opacity:0;visibility:hidden;transition:opacity .25s, visibility .25s;
+}
+.sheet-backdrop.open{opacity:1;visibility:visible}
+.sheet{
+  position:fixed;z-index:100;left:0;right:0;bottom:0;margin:0 auto;
+  width:100%;max-width:520px;max-height:92vh;max-height:92dvh;
+  background:linear-gradient(180deg,#FAF4E7 0%,#F2E8D4 100%);
+  color:var(--paper-ink);border-radius:24px 24px 0 0;
+  box-shadow:0 -18px 50px rgba(0,0,0,.55);
+  transform:translateY(105%);visibility:hidden;
+  transition:transform .34s cubic-bezier(.2,.8,.2,1), visibility .34s;
+  overflow:hidden;display:flex;flex-direction:column;color-scheme:light;
+}
+.sheet.open{transform:translateY(0);visibility:visible}
+.sheet-inner{
+  overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:12px 20px calc(26px + env(safe-area-inset-bottom));
+}
+.sheet-handle{width:42px;height:4px;border-radius:99px;background:#C9B58B;margin:0 auto 12px}
+.sheet-close{
+  position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;
+  border:0;background:rgba(168,130,63,.12);display:grid;place-items:center;
+  cursor:pointer;color:#5C5039;z-index:2;
+}
+.sheet-close svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.sheet-close:active{transform:scale(.94)}
+.sheet-title{font-family:var(--serif);font-size:21px;margin:2px 0 4px;color:#2A2218;font-weight:700;padding-right:46px;line-height:1.35}
+.sheet-sub{margin:0 0 10px;font-size:14px;color:var(--paper-sub);line-height:1.55;padding-right:40px}
+.sheet-sub strong{color:#2A2218}
+.sheet-summary{
+  font-size:13px;color:#4C4232;background:rgba(168,130,63,.1);
+  padding:10px 13px;border-radius:12px;line-height:1.55;margin-bottom:14px;
+}
+.pay-box{
+  border:1.5px dashed #B79A63;border-radius:16px;padding:15px 15px 14px;
+  background:#FCF8F0;margin-bottom:16px;
+}
+.pay-box h3{font-family:var(--serif);font-size:17px;margin:0 0 6px;color:#2A2218}
+.pay-steps{margin:0 0 10px;padding-left:19px;font-size:13px;color:#5C5039;line-height:1.65}
+.pay-steps strong{color:#2A2218}
+.pay-rows{display:flex;flex-direction:column;gap:7px}
+.pay-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:13px;
+  padding:8px 10px;background:#FFFDF7;border:1px solid #E4D6BA;border-radius:10px;
+}
+.pay-row span{color:var(--paper-sub);font-weight:600;flex:0 0 auto}
+.pay-row strong{color:#7A6A4A;font-weight:600;text-align:right;font-size:12.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.pay-row strong.set{color:#2A2218;font-weight:700}
+.pay-status{margin:10px 0 0;font-size:12px;color:#8A7C63;line-height:1.55}
+
+/* 입금 계좌 + 복사 버튼 */
+.account-box{
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:10px;padding:13px;
+  border-radius:14px;background:#FFFDF7;border:1px solid #E0D2B4;
+}
+.account-info{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.4}
+.acct-bank{font-size:12px;font-weight:700;color:#6A5D48}
+.acct-num{
+  display:block;max-width:100%;
+  font-size:clamp(16px,5.4vw,21px);line-height:1.3;font-weight:800;letter-spacing:.02em;
+  color:#2A2218;font-variant-numeric:tabular-nums;white-space:nowrap;
+  -webkit-user-select:all;user-select:all;cursor:text;
+}
+.acct-holder{font-size:12px;color:#8A7C63}
+.acct-hint{margin:7px 2px 0;font-size:11.5px;color:#8A7C63;line-height:1.5}
+.btn-copy{
+  width:100%;min-height:44px;padding:8px 12px;border-radius:12px;
+  border:1px solid rgba(168,130,63,.65);background:rgba(212,175,106,.18);color:#5A4418;
+  font-size:13.5px;font-weight:700;line-height:1.3;cursor:pointer;white-space:normal;word-break:keep-all;
+  transition:transform .12s, background .15s, color .15s;
+}
+.btn-copy:active{transform:scale(.96)}
+.btn-copy.done{background:#1B2238;color:#F0D28F;border-color:#1B2238}
+
+/* 바텀시트 신청 폼 입력칸 (한지 패널 밖이어도 같은 모양으로) */
+#sheetFormView input[type="text"],#sheetFormView textarea{
+  width:100%;border:1px solid var(--paper-line);background:#FFFDF7;color:var(--paper-ink);
+  border-radius:12px;padding:0 14px;font-size:16px;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+#sheetFormView input[type="text"]{height:50px}
+#sheetFormView textarea{padding:12px 14px;line-height:1.6;resize:vertical;min-height:88px}
+#sheetFormView input::placeholder,#sheetFormView textarea::placeholder{color:#A2947A}
+#sheetFormView input:focus,#sheetFormView textarea:focus{border-color:#A8823F;box-shadow:0 0 0 3px rgba(180,143,74,.22)}
+
+.demo-note{margin:14px 0 0;font-size:11.5px;color:#72654D;line-height:1.55;text-align:center;word-break:keep-all}
+
+#sheetDoneView{text-align:center}
+.done-mark{
+  width:72px;height:72px;margin:16px auto 14px;border-radius:50%;
+  background:linear-gradient(135deg,#EFD596,#C69B52);display:grid;place-items:center;
+  box-shadow:0 0 0 8px rgba(198,155,82,.18);
+  animation:pop .45s cubic-bezier(.2,1.4,.4,1) both;
+}
+.done-mark svg{width:34px;height:34px;stroke:#221A08;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+#sheetDoneView .sheet-title{padding-right:0}
+#sheetDoneView .sheet-sub{padding-right:0}
+#sheetDoneView .pay-box{text-align:left}
+.done-list{
+  text-align:left;margin:14px 0 16px;background:#FCF8F0;
+  border:1px solid #E0D2B4;border-radius:14px;padding:4px 14px;
+}
+.done-list div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #E0D2B4;font-size:13.5px}
+.done-list div:last-child{border-bottom:0}
+.done-list dt{color:var(--paper-sub);flex:0 0 auto;margin:0}
+.done-list dd{margin:0;color:#2A2218;font-weight:600;text-align:right;word-break:break-word;min-width:0}
+.done-note{font-size:13px;color:#5C5039;line-height:1.65;margin:0 0 18px}
+.done-note strong{color:#2A2218}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<div class="cosmos" aria-hidden="true">
+  <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="320" cy="320" r="298" fill="none" stroke="#D4AF6A" stroke-opacity=".14"/>
+    <circle cx="320" cy="320" r="282" fill="none" stroke="#D4AF6A" stroke-opacity=".09"/>
+    <circle cx="320" cy="320" r="188" fill="none" stroke="#D4AF6A" stroke-opacity=".10"/>
+    <circle cx="320" cy="320" r="120" fill="none" stroke="#D4AF6A" stroke-opacity=".07"/>
+    <g id="ringTicks" stroke="#D4AF6A" stroke-width="1.2"></g>
+    <g id="ringBranches" fill="#D4AF6A" font-family="Hahmlet, serif" font-size="21" font-weight="600" text-anchor="middle" dominant-baseline="central"></g>
+    <g id="ringStars" fill="#EAD08F"></g>
+  </svg>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="seal" aria-hidden="true"><span>命</span></div>
+    <h1>2027 정미년 신년운세</h1>
+    <p class="hero-sub">내 사주로 보는 새해 재물운 · 연애운 · 총운</p>
+  </header>
+
+  <nav class="steps" aria-label="진행 단계">
+    <div class="step" data-step="1" data-state="active">
+      <span class="step-dot" aria-hidden="true">1</span>
+      <span>생년월일시</span>
+    </div>
+    <div class="step" data-step="2" data-state="">
+      <span class="step-dot" aria-hidden="true">2</span>
+      <span>신년 총운</span>
+    </div>
+    <div class="step" data-step="3" data-state="">
+      <span class="step-dot" aria-hidden="true">3</span>
+      <span>심층 리포트</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════ Step 1. 생년월일시 입력 ═══════════ -->
+  <section id="formSection" class="paper form-card" aria-labelledby="formTitle">
+    <h2 id="formTitle" class="paper-title">생년월일시를 알려 주세요</h2>
+    <p class="paper-lead">양력 생년월일로 2027 정미년 신년운세와 사주팔자를 풀어 드려요.</p>
+    <form id="sajuForm" novalidate>
+      <div class="field">
+        <label for="nickname">이름 (닉네임)</label>
+        <input id="nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="불러 드릴 이름 (예: 달빛)">
+      </div>
+
+      <fieldset class="field">
+        <legend>성별</legend>
+        <div class="seg" role="radiogroup" aria-label="성별">
+          <button type="button" class="seg-btn" data-gender="남" role="radio" aria-checked="false">남</button>
+          <button type="button" class="seg-btn" data-gender="여" role="radio" aria-checked="false">여</button>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="birthDate">생년월일 <span class="hint">양력</span></label>
+        <input id="birthDate" name="birthDate" type="date" min="1900-01-01" required>
+      </div>
+
+      <div class="field">
+        <label for="birthHour">태어난 시간 <span class="hint">12지시</span></label>
+        <select id="birthHour" name="birthHour">
+          <option value="-1">모름 (시간을 몰라요)</option>
+        </select>
+      </div>
+
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+
+      <button type="submit" class="btn btn-gold" id="freeBtn">무료 신년운세 보기</button>
+      <button type="button" class="btn btn-ghost" id="exampleBtn">예시 사주 바로 보기</button>
+      <p class="paper-note">입력한 생년월일시는 이 화면 안에서만 계산에 쓰이고, 저장하거나 전송하지 않아요.</p>
+    </form>
+  </section>
+
+  <!-- ═══════════ Step 2 · 3. 결과 ═══════════ -->
+  <section id="resultSection" hidden aria-live="polite">
+    <div class="result-head">
+      <h2 id="resultName" class="result-name">2027 신년 사주</h2>
+      <p id="resultMeta" class="result-meta"></p>
+    </div>
+
+    <!-- 사주 원국 -->
+    <div class="paper pillars-card">
+      <div class="card-head">
+        <h3 class="paper-title">사주 원국</h3>
+        <span class="ganji-chip" id="dayGanjiChip"></span>
+      </div>
+      <div class="pillars" id="pillars"></div>
+      <p class="pillar-note">위 글자는 천간(하늘의 기운), 아래 글자는 지지(땅의 기운)예요. 일간은 나를 뜻하는 기준 글자입니다.</p>
+    </div>
+
+    <!-- 오행 -->
+    <div class="paper ohaeng-card">
+      <h3 class="paper-title">오행의 균형</h3>
+      <p class="paper-lead" id="ohaengSummary"></p>
+      <div class="ohaeng-list" id="ohaengList"></div>
+    </div>
+
+    <!-- 일간 기질 -->
+    <div class="paper master-card">
+      <div class="master-head">
+        <div class="master-emblem" id="masterEmblem" aria-hidden="true"></div>
+        <div>
+          <div class="master-label">일간 · 나를 나타내는 글자</div>
+          <h3 class="master-title" id="masterTitle"></h3>
+        </div>
+      </div>
+      <div class="master-lines" id="masterLines"></div>
+    </div>
+
+    <!-- 2027 신년 총운 한눈에 보기 -->
+    <div class="paper newyear-card">
+      <div class="card-head">
+        <h3 class="paper-title">2027 정미년 신년 총운</h3>
+        <span class="ganji-chip">丁未年</span>
+      </div>
+      <div class="ny-box">
+        <div class="ny-label">한눈에 보기</div>
+        <p class="ny-keyword" id="nyKeyword"></p>
+        <p class="ny-summary" id="nySummary"></p>
+        <div class="ny-rows">
+          <div class="ny-row"><span class="ny-tag money">재물운</span><p id="nyMoney"></p></div>
+          <div class="ny-row"><span class="ny-tag love">연애운</span><p id="nyLove"></p></div>
+          <div class="ny-row"><span class="ny-tag work">일·직업운</span><p id="nyWork"></p></div>
+        </div>
+      </div>
+      <p class="ny-teaser-note">월별 흐름과 자세한 풀이는 아래 심층 리포트에서 이어집니다.</p>
+    </div>
+
+    <!-- 잠금 티저 -->
+    <section class="teaser-block" aria-labelledby="teaserTitle">
+      <h3 id="teaserTitle" class="teaser-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        2027 심층 리포트 미리보기
+      </h3>
+      <p class="teaser-sub">새해 재물운 · 연애운 · 직업운, 한 해의 흐름을 월별로 짚어 드려요.</p>
+      <div id="teaserList" class="teaser-list"></div>
+    </section>
+
+    <!-- 가격 · CTA -->
+    <div class="paper cta-card">
+      <h3 class="cta-title">2027 정미년 심층 신년 리포트</h3>
+      <ul class="cta-list">
+        <li>2027 새해 재물운 · 월별 금전 흐름</li>
+        <li>연애운 · 귀인운 · 인연 시기</li>
+        <li>직업·사업운 · 피해야 할 달, 치고 나갈 달</li>
+        <li>궁금한 점 1가지 맞춤 답변</li>
+      </ul>
+      <div class="cta-price">
+        <span>심층 리포트</span>
+        <strong id="priceCta">9,900원</strong>
+      </div>
+      <button type="button" class="btn btn-gold" id="ctaBtn">심층 사주 리포트 신청하기 (9,900원)</button>
+      <p class="cta-note">신청 후 입금이 확인되면 선택하신 연락처로 2027 심층 신년 리포트를 보내 드립니다.</p>
+    </div>
+
+    <div class="again-wrap">
+      <button type="button" class="btn btn-ghost-dark" id="againBtn">다른 생년월일로 보기</button>
+    </div>
+
+    <p class="footnote">
+      <strong>계산 기준</strong><br>
+      · 한국 표준시(KST) 기준이며 연도는 입춘, 월은 24절기의 태양 황경(황도 30° 구간)으로 나눕니다.<br>
+      · 절기 경계일은 출생 시각을 지시의 중간 시각으로 근사했습니다.<br>
+      · 자시(23:00~00:59)는 다음 날 일주로 계산합니다(조자시설).<br>
+      · 오행은 천간·지지 8글자(시간 모름 시 6글자) 기준으로 지장간은 제외했습니다.<br>
+      · 신년 총운은 일간(나)과 2027 정미년 간지의 십성 관계를 바탕으로 요약한 무료 풀이입니다.
+    </p>
+  </section>
+</main>
+
+<!-- 하단 고정 CTA -->
+<div class="sticky-cta" id="stickyCta" hidden>
+  <button type="button" class="btn btn-gold" id="stickyBtn">심층 사주 리포트 신청하기 (9,900원)</button>
+</div>
+
+<!-- 신청 바텀시트 -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="2027 심층 신년 리포트 신청" aria-hidden="true">
+  <div class="sheet-inner" id="sheetInner">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <!-- 신청 폼 -->
+    <div id="sheetFormView">
+      <h2 id="sheetTitle" class="sheet-title">2027 심층 신년 리포트 신청</h2>
+      <p class="sheet-sub" id="sheetSub"></p>
+      <div class="sheet-summary" id="sheetSummary"></div>
+
+      <div class="pay-box">
+        <h3>입금 안내</h3>
+        <ol class="pay-steps">
+          <li>아래 계좌로 <strong data-pay="amount">9,900원</strong>을 입금해 주세요.</li>
+          <li>입금자명과 받으실 연락처를 적어 신청서를 보내 주세요.</li>
+        </ol>
+        <div class="account-box">
+          <div class="account-info">
+            <span class="acct-bank" data-pay="bankName"></span>
+            <strong class="acct-num" data-pay="bankNum"></strong>
+            <span class="acct-holder" data-pay="holder"></span>
+          </div>
+          <button type="button" class="btn-copy" data-copy-account>계좌번호 복사</button>
+        </div>
+        <p class="acct-hint">계좌번호를 길게 누르면 전체 선택해 복사할 수 있어요.</p>
+        <div class="pay-rows" style="margin-top:8px">
+          <div class="pay-row" data-pay-row="kakao" hidden><span>카카오페이 송금</span><strong data-pay="kakao"></strong></div>
+        </div>
+        <p class="pay-status" data-pay="status" hidden></p>
+      </div>
+
+      <form id="applyForm" novalidate>
+        <div class="field">
+          <label for="payerName">입금자명 <span class="req">*</span></label>
+          <input id="payerName" type="text" maxlength="30" autocomplete="name" placeholder="입금하실 때의 이름">
+        </div>
+        <div class="field">
+          <label for="contact">리포트 받을 연락처 <span class="req">*</span></label>
+          <input id="contact" type="text" maxlength="60" placeholder="카톡 ID 또는 이메일">
+        </div>
+        <div class="field">
+          <label for="question">궁금한 점 1가지 <span class="opt">선택</span></label>
+          <textarea id="question" rows="3" maxlength="300" placeholder="예: 2027년에 이직해도 될까요?"></textarea>
+        </div>
+        <p class="form-err" id="applyErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn-gold" id="applySubmit">신청 접수하기</button>
+      </form>
+      <p class="demo-note" id="demoNote" hidden></p>
+    </div>
+
+    <!-- 접수 완료 -->
+    <div id="sheetDoneView" hidden>
+      <div class="done-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h2 class="sheet-title" id="doneTitle">신청이 접수되었어요</h2>
+      <p class="sheet-sub">접수번호 <strong id="doneNo"></strong></p>
+      <dl class="done-list" id="doneList"></dl>
+      <div class="pay-box">
+        <h3>입금 안내</h3>
+        <div class="pay-rows">
+          <div class="pay-row"><span>입금 금액</span><strong data-pay="amount" class="set"></strong></div>
+        </div>
+        <div class="account-box">
+          <div class="account-info">
+            <span class="acct-bank" data-pay="bankName"></span>
+            <strong class="acct-num" data-pay="bankNum"></strong>
+            <span class="acct-holder" data-pay="holder"></span>
+          </div>
+          <button type="button" class="btn-copy" data-copy-account>계좌번호 복사</button>
+        </div>
+        <p class="acct-hint">계좌번호를 길게 누르면 전체 선택해 복사할 수 있어요.</p>
+        <div class="pay-rows" style="margin-top:8px">
+          <div class="pay-row" data-pay-row="kakao" hidden><span>카카오페이 송금</span><strong data-pay="kakao"></strong></div>
+        </div>
+        <p class="pay-status" data-pay="status" hidden></p>
+      </div>
+      <p class="done-note">입금이 확인되는 대로 <strong id="doneContact"></strong>으로<br>2027 정미년 심층 신년 리포트를 보내 드립니다.</p>
+      <button type="button" class="btn btn-ghost" id="doneClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <p style="text-align:center;padding:24px;color:#F5EDDD">이 페이지는 JavaScript가 켜져 있어야 사주를 계산할 수 있어요.</p>
+</noscript>
+
+<script>
+(function(){
+"use strict";
+
+/* ═══════════════════════════════════════════════════════════════
+   운영 설정 — 배포 전에 이 부분만 바꾸면 됩니다.
+   ═══════════════════════════════════════════════════════════════ */
+const REPORT_PRICE = 9900; // 심층 리포트 가격(원). 바꾸면 버튼·안내 금액이 모두 바뀝니다.
+const PAYMENT = {
+  bankName: "카카오뱅크",
+  accountNumber: "3333-02-5970124", // 화면 표시용 계좌번호
+  accountDigits: "3333025970124",   // '계좌번호 복사' 버튼으로 복사되는 숫자
+  accountHolder: "함지연",           // 예금주
+  kakaoPayLink: ""                  // 카카오페이 송금 링크(선택). 값을 넣으면 입금 안내에 함께 표시됩니다.
+};
+// 신청서 접수처 — Google Forms(formResponse)로 POST 됩니다.
+// 비워 두면 이 기기의 sessionStorage에만 임시 보관됩니다.
+const SUBMIT_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSc8Cgzka6uFXglDSRt6-nKjN5QT6XBjFc-QjAmG2pwvKTYsiA/formResponse";
+// Google Forms 질문별 entry ID (신청서 FormData 필드 이름)
+const FORM_ENTRIES = {
+  receiptNo: "entry.961175300",   // 1. 접수번호
+  sajuInfo: "entry.1721753683",   // 2. 신청자 사주 정보 (이름·성별·생년월일시·원국·일간)
+  payerName: "entry.526325788",   // 3. 입금자명
+  contact: "entry.1039596698",    // 4. 리포트 받을 연락처
+  question: "entry.1986006306",   // 5. 궁금한 점
+  amount: "entry.1997592938"      // 6. 신청 금액
+};
+const LIVE_NOTE = "신청서를 보내시면 입금 확인 후 적어주신 연락처로 리포트를 보내드립니다.";
+const DEMO_NOTE = "시범 운영 중인 화면이에요. 정식 오픈 전에는 접수된 신청서가 자동으로 전달되지 않을 수 있습니다.";
+
+/* ═══════════════════════════════════════════════════════════════
+   만세력 엔진 (ENGINE START)
+   ═══════════════════════════════════════════════════════════════ */
+const STEMS = [
+  {ko:"갑", hj:"甲", el:"wood"},  {ko:"을", hj:"乙", el:"wood"},
+  {ko:"병", hj:"丙", el:"fire"},  {ko:"정", hj:"丁", el:"fire"},
+  {ko:"무", hj:"戊", el:"earth"}, {ko:"기", hj:"己", el:"earth"},
+  {ko:"경", hj:"庚", el:"metal"}, {ko:"신", hj:"辛", el:"metal"},
+  {ko:"임", hj:"壬", el:"water"}, {ko:"계", hj:"癸", el:"water"}
+];
+const BRANCHES = [
+  {ko:"자", hj:"子", el:"water", zodiac:"쥐",     main:9},
+  {ko:"축", hj:"丑", el:"earth", zodiac:"소",     main:5},
+  {ko:"인", hj:"寅", el:"wood",  zodiac:"호랑이", main:0},
+  {ko:"묘", hj:"卯", el:"wood",  zodiac:"토끼",   main:1},
+  {ko:"진", hj:"辰", el:"earth", zodiac:"용",     main:4},
+  {ko:"사", hj:"巳", el:"fire",  zodiac:"뱀",     main:2},
+  {ko:"오", hj:"午", el:"fire",  zodiac:"말",     main:3},
+  {ko:"미", hj:"未", el:"earth", zodiac:"양",     main:5},
+  {ko:"신", hj:"申", el:"metal", zodiac:"원숭이", main:6},
+  {ko:"유", hj:"酉", el:"metal", zodiac:"닭",     main:7},
+  {ko:"술", hj:"戌", el:"earth", zodiac:"개",     main:4},
+  {ko:"해", hj:"亥", el:"water", zodiac:"돼지",   main:8}
+];
+const ELEMENTS = [
+  {key:"wood",  ko:"목", hj:"木"},
+  {key:"fire",  ko:"화", hj:"火"},
+  {key:"earth", ko:"토", hj:"土"},
+  {key:"metal", ko:"금", hj:"金"},
+  {key:"water", ko:"수", hj:"水"}
+];
+const EL_ORDER = ["wood","fire","earth","metal","water"];
+// 12지시 — index가 곧 지지 index(자=0 … 해=11). mid는 절기 경계 계산용 대표 시각(KST).
+const HOURS = [
+  {short:"자시", range:"23:00–00:59", mid:23},
+  {short:"축시", range:"01:00–02:59", mid:2},
+  {short:"인시", range:"03:00–04:59", mid:4},
+  {short:"묘시", range:"05:00–06:59", mid:6},
+  {short:"진시", range:"07:00–08:59", mid:8},
+  {short:"사시", range:"09:00–10:59", mid:10},
+  {short:"오시", range:"11:00–12:59", mid:12},
+  {short:"미시", range:"13:00–14:59", mid:14},
+  {short:"신시", range:"15:00–16:59", mid:16},
+  {short:"유시", range:"17:00–18:59", mid:18},
+  {short:"술시", range:"19:00–20:59", mid:20},
+  {short:"해시", range:"21:00–22:59", mid:22}
+];
+
+function julianDayUT(y, m, d, hourUT) {
+  let Y = y, M = m;
+  if (M <= 2) { Y -= 1; M += 12; }
+  const A = Math.floor(Y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + d + hourUT / 24 + B - 1524.5;
+}
+
+// 태양 황경(겉보기, 도). ±0.02° ≈ ±30분 이내 정확도.
+function solarLongitude(jd) {
+  const T = (jd - 2451545.0) / 36525;
+  const L0 = ((280.46646 + T * (36000.76983 + T * 0.0003032)) % 360 + 360) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const Mr = M * Math.PI / 180;
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T))
+          + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T)
+          + Math.sin(3 * Mr) * 0.000289;
+  const omega = 125.04 - 1934.136 * T;
+  const lambda = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+  return ((lambda % 360) + 360) % 360;
+}
+
+// 특정 태양 황경(예: 입춘=315°)에 도달하는 JD를 반복 계산.
+function findSolarTermJD(year, targetLon) {
+  let jd = julianDayUT(year, 2, 4, 0); // 입춘은 2월 4일 무렵
+  for (let i = 0; i < 6; i++) {
+    const lon = solarLongitude(jd);
+    const delta = ((targetLon - lon + 540) % 360) - 180;
+    jd += delta / 0.9856;
+  }
+  return jd;
+}
+
+// 십성(十神): dayStem 기준으로 otherStem의 관계.
+function tenGod(dayStem, otherStem) {
+  const de = EL_ORDER.indexOf(STEMS[dayStem].el);
+  const oe = EL_ORDER.indexOf(STEMS[otherStem].el);
+  const rel = (oe - de + 5) % 5; // 0 비겁, 1 식상, 2 재성, 3 관성, 4 인성
+  const same = (dayStem % 2) === (otherStem % 2);
+  const table = [
+    ["비견", "겁재"],
+    ["식신", "상관"],
+    ["편재", "정재"],
+    ["편관", "정관"],
+    ["편인", "정인"]
+  ];
+  return table[rel][same ? 0 : 1];
+}
+
+function ganjiName(stem, branch) {
+  return STEMS[stem].ko + BRANCHES[branch].ko;
+}
+
+/**
+ * 만세력 계산
+ * @param {number} y 양력 연
+ * @param {number} m 양력 월 (1~12)
+ * @param {number} d 양력 일
+ * @param {number|null} hourIdx 12지시 index(자=0), 모름이면 null
+ */
+function calcSaju(y, m, d, hourIdx) {
+  const hourKnown = hourIdx !== null && hourIdx !== undefined && hourIdx >= 0;
+  const repHour = hourKnown ? HOURS[hourIdx].mid : 12; // 시간 모름 → 정오로 근사
+
+  // 1) 태양 황경 → 월지(절기 기준)
+  const jd = julianDayUT(y, m, d, repHour - 9); // KST → UT
+  const lon = solarLongitude(jd);
+  const monthOrder = Math.floor((((lon - 315) % 360 + 360) % 360) / 30); // 0=寅月 … 11=丑月
+  const monthBranch = (monthOrder + 2) % 12; // 지지 index (자=0)
+
+  // 2) 년주 — 입춘 경계
+  const ipchunJD = findSolarTermJD(y, 315);
+  const sajuYear = jd < ipchunJD ? y - 1 : y;
+  const yearIdx = ((sajuYear - 4) % 60 + 60) % 60;
+  const yearStem = yearIdx % 10;
+  const yearBranch = yearIdx % 12;
+
+  // 3) 월주 — 오호둔원(五虎遁元)
+  const inMonthStem = ((yearStem % 5) * 2 + 2) % 10; // 寅月 천간
+  const monthStem = (inMonthStem + monthOrder) % 10;
+
+  // 4) 일주 — 기준일 2000-01-01 戊午(54)로부터 경과일
+  let dayNum = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2000, 0, 1)) / 86400000);
+  if (hourKnown && hourIdx === 0) dayNum += 1; // 자시는 다음 날 일주(조자시설)
+  const dayIdx = ((54 + dayNum) % 60 + 60) % 60;
+  const dayStem = dayIdx % 10;
+  const dayBranch = dayIdx % 12;
+
+  // 5) 시주 — 오자둔원(五鼠遁元)
+  let hourStem = null;
+  if (hourKnown) {
+    const jasiStem = ((dayStem % 5) * 2) % 10;
+    hourStem = (jasiStem + hourIdx) % 10;
+  }
+
+  const pillars = [
+    { key:"year",  label:"년주", stem:yearStem,  branch:yearBranch },
+    { key:"month", label:"월주", stem:monthStem, branch:monthBranch },
+    { key:"day",   label:"일주", stem:dayStem,   branch:dayBranch }
+  ];
+  if (hourKnown) {
+    pillars.push({ key:"hour", label:"시주", stem:hourStem, branch:hourIdx });
+  }
+
+  // 6) 오행 개수
+  const counts = {wood:0, fire:0, earth:0, metal:0, water:0};
+  pillars.forEach(function(p){
+    counts[STEMS[p.stem].el] += 1;
+    counts[BRANCHES[p.branch].el] += 1;
+  });
+  const total = pillars.length * 2;
+
+  let strongest = EL_ORDER[0], weakest = EL_ORDER[0];
+  EL_ORDER.forEach(function(k){
+    if (counts[k] > counts[strongest]) strongest = k;
+    if (counts[k] < counts[weakest]) weakest = k;
+  });
+
+  return {
+    y:y, m:m, d:d, hourIdx: hourKnown ? hourIdx : null,
+    hourKnown: hourKnown,
+    pillars: pillars,
+    dayStem: dayStem, dayBranch: dayBranch,
+    yearGanji: ganjiName(yearStem, yearBranch),
+    monthGanji: ganjiName(monthStem, monthBranch),
+    dayGanji: ganjiName(dayStem, dayBranch),
+    hourGanji: hourKnown ? ganjiName(hourStem, hourIdx) : null,
+    zodiac: BRANCHES[yearBranch].zodiac,
+    counts: counts, total: total,
+    strongest: strongest, weakest: weakest,
+    weakestIsZero: counts[weakest] === 0,
+    solarLongitude: lon
+  };
+}
+/* ═══════════════════════════════════════════════════════════════
+   만세력 엔진 (ENGINE END)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   일간별 콘텐츠 (갑~계) + 2027 정미년 신년 총운
+   ═══════════════════════════════════════════════════════════════ */
+const MASTERS = [
+  {
+    title:"갑목", epithet:"큰 나무 · 곧게 뻗는 나무",
+    lines:[
+      "곧고 힘차게 뻗어 나가는 큰 나무의 기운입니다. 원칙과 명분을 소중히 여기고, 한번 마음먹은 일은 우직하게 밀고 나가는 추진력이 있어요.",
+      "사람들 앞에 서서 방향을 제시하는 자리에서 특히 빛나고, 정직함으로 두터운 신뢰를 얻습니다.",
+      "다만 곧게만 가려는 고집이 생기면 유연함이 떨어질 수 있으니, 다른 의견을 한 번 더 들어보는 여유가 큰 힘이 됩니다."
+    ],
+    newYear:{
+      keyword:"재능이 결실이 되는 해 — 표현하고 베푼 만큼 성과가 돌아옵니다.",
+      summary:"새싹이 땅을 뚫고 나오는 듯 재능과 열정이 밖으로 드러나는 한 해입니다. 가만히 있기보다 보여 주고 시도하는 쪽이 이기는 해예요.",
+      money:"아이디어와 말솜씨가 수입으로 이어지는 흐름. 새 수입원이 열리고 하반기에 결실이 맺힙니다.",
+      love:"표현이 매력이 되는 해. 솔직한 말 한마디가 새 인연을 부르고, 곁의 관계도 깊어집니다.",
+      work:"새 기획과 도전이 빛나는 해. 자유롭게 펼치되 말실수와 성급함만 조심하세요."
+    }
+  },
+  {
+    title:"을목", epithet:"덩굴과 화초 · 유연한 생명력",
+    lines:[
+      "부드러운 덩굴처럼 어떤 환경에도 유연하게 적응하는 기운입니다. 겉은 온화하지만 속은 끈질기고 현실 감각이 뛰어나요.",
+      "사람과 사람 사이를 잇고 분위기를 부드럽게 만드는 재주가 있어, 힘으로 밀기보다 관계와 협력으로 성과를 만듭니다.",
+      "혼자 모든 것을 감당하려다 지치지 않도록, 곁에 내 편을 두고 기대는 법을 익히면 좋아요."
+    ],
+    newYear:{
+      keyword:"배움이 열매가 되는 해 — 새로운 기술과 인연이 수입으로 이어집니다.",
+      summary:"어렵게 얻은 실력이 드디어 수확을 앞둔 한 해입니다. 관계와 배움을 넓히면 그것이 곧 수입과 기회로 이어집니다.",
+      money:"꾸준한 실력이 부수입과 새 수입원으로 열립니다. 작은 씨앗을 차곡차곡 키워 보세요.",
+      love:"따뜻한 배려가 통하는 해. 편안함을 주는 인연이 오래 머무릅니다.",
+      work:"배운 것을 바로 쓰는 자리에서 성과가 납니다. 준비한 기회를 놓치지 마세요."
+    }
+  },
+  {
+    title:"병화", epithet:"태양 · 환하게 비추는 빛",
+    lines:[
+      "세상을 환히 비추는 태양의 기운입니다. 밝고 열정적이며 숨김없이 표현하는 솔직함으로 주변 사람을 끌어당겨요.",
+      "추진력과 존재감이 커서 무리 속에서 자연스럽게 중심이 되고, 맡은 일은 끝까지 해내는 자부심이 있습니다.",
+      "열정에 불이 붙으면 쉬지 않고 달리다 급격히 지칠 수 있으니, 꾸준한 리듬을 만들어 두는 것이 오래 빛나는 비결이에요."
+    ],
+    newYear:{
+      keyword:"동료와 실력을 겨루는 해 — 협업과 선의의 경쟁 속에서 이름을 알립니다.",
+      summary:"무대가 넓어지고 경쟁도 함께 커지는 한 해입니다. 열정을 지키되 페이스 조절과 말조심이 빛을 오래가게 합니다.",
+      money:"들어오는 돈도 나가는 돈도 커지는 해. 동업·보증·큰 지출은 문서로 다지세요.",
+      love:"인기와 경쟁이 함께 오는 해. 매력을 빛내되 주변의 소문도 의식하세요.",
+      work:"무대가 넓어지는 해. 책임이 커지는 만큼 과로와 말실수를 경계하세요."
+    }
+  },
+  {
+    title:"정화", epithet:"등불 · 은은하고 꾸준한 불꽃",
+    lines:[
+      "어둠을 밝히는 등불의 기운입니다. 작지만 꾸준하고, 섬세한 직관과 따뜻한 마음으로 사람의 마음을 읽어요.",
+      "겉으로는 조용해 보여도 내면의 열정과 집념은 누구보다 강하며, 한 분야를 깊이 파고드는 데 탁월합니다.",
+      "생각이 많아질수록 불꽃이 흔들리니, 지금 당장 할 수 있는 작은 일에 마음을 모아 보세요."
+    ],
+    newYear:{
+      keyword:"내 빛을 정리하는 해 — 배운 것을 나만의 언어로 표현하고 기록할 때 복이 커집니다.",
+      summary:"쌓아 온 내공을 세상에 꺼내 보여 주는 한 해입니다. 공부·표현·기록이 새로운 기회와 재물로 이어집니다.",
+      money:"내 이름으로 버는 재주가 빛나는 해. 공동 수입은 지분을 분명히 하세요.",
+      love:"자존심이 세지는 해. 솔직함과 배려의 균형이 인연을 지켜 줍니다.",
+      work:"내 전문성을 드러내는 해. 배움을 콘텐츠나 자격으로 남기면 큰 힘이 됩니다."
+    }
+  },
+  {
+    title:"무토", epithet:"큰 산 · 묵직한 대지",
+    lines:[
+      "넓고 묵직한 산의 기운입니다. 믿음직하고 포용력이 커서 사람들이 기대고 싶어 하는 존재예요.",
+      "감정을 쉽게 드러내지 않으며, 한 번 마음먹은 일은 묵묵히 끝까지 해냅니다.",
+      "변화가 빠른 세상에서 오히려 중심을 잡아 주는 힘이 있으니, 고집과 고립만 경계하면 큰 그릇이 됩니다."
+    ],
+    newYear:{
+      keyword:"배움과 인정의 해 — 자격·공부·윗사람의 도움이 열매가 되니, 지출과 동업의 경계는 분명히 하세요.",
+      summary:"배움과 인정이 함께 찾아오는 한 해입니다. 윗사람·자격·문서에서 기회가 오니, 동업과 지출의 경계만 분명히 하세요.",
+      money:"자격·문서·스승이 재물의 문을 열어 줍니다. 지출과 동반 투자는 신중하게.",
+      love:"안정된 인연이 깊어지는 해. 소개와 모임에서 귀한 인연이 옵니다.",
+      work:"실력을 증명할 시험·자격·승진에 좋은 해입니다."
+    }
+  },
+  {
+    title:"기토", epithet:"기름진 밭 · 만물을 기르는 땅",
+    lines:[
+      "만물을 기르는 기름진 땅의 기운입니다. 현실적이고 세심하며, 실무를 꼼꼼히 챙기는 데 강해요.",
+      "겉은 부드럽지만 속으로는 기준이 분명하고 참을성이 많아, 시간이 지날수록 신뢰를 쌓습니다.",
+      "남을 위해 너무 많은 것을 떠안기 쉬우니, 나 자신을 위한 시간을 의식적으로 남겨 두세요."
+    ],
+    newYear:{
+      keyword:"신뢰를 쌓는 해 — 실력을 문서와 실적으로 증명할 자리가 열리니 기회를 놓치지 마세요.",
+      summary:"실력과 신뢰가 차곡차곡 쌓여 자리를 잡는 한 해입니다. 새로운 기술과 자격, 가까운 인연이 힘이 됩니다.",
+      money:"뜻밖의 정보와 부수입에 기회가 있어요. 지출은 꼼꼼히 기록해 보세요.",
+      love:"친구 같은 인연이 힘이 되는 해. 이미 아는 사람에게서 마음이 움직입니다.",
+      work:"전문성을 쌓는 해. 새로운 자격과 기술이 곧 경쟁력이 됩니다."
+    }
+  },
+  {
+    title:"경금", epithet:"원석과 보검 · 단단한 결단",
+    lines:[
+      "단단한 쇠와 보검의 기운입니다. 결단력과 정의감이 강하고, 맞는 말이라면 돌려 말하지 않는 솔직함이 있어요.",
+      "목표를 향한 실행력과 추진력이 뛰어나 어떤 자리에서도 신뢰받는 기둥이 됩니다.",
+      "날카로움이 때로 사람을 베지 않도록 표현을 부드럽게 다듬는 것이 평생의 과제예요."
+    ],
+    newYear:{
+      keyword:"노력이 인정받는 해 — 자리와 명예가 잡히는 시기, 나태해지지 않도록 페이스를 지키세요.",
+      summary:"묵묵히 쌓아 온 노력이 자리와 명예로 돌아오는 한 해입니다. 안정된 흐름 속에서 기회는 여유 있을 때 잡습니다.",
+      money:"안정적인 수입과 승진·명예가 함께 와요. 문서와 계약운이 좋은 해입니다.",
+      love:"책임감 있는 인연이 빛나는 해. 진지한 관계로 발전하기 좋습니다.",
+      work:"인정과 승진의 해. 조직·공직·자격에서 결실을 맺으니 위임받은 일은 정확하게."
+    }
+  },
+  {
+    title:"신금", epithet:"보석 · 정교하게 빛나는 금속",
+    lines:[
+      "정교하게 빛나는 보석의 기운입니다. 감각이 예민하고 미적 안목과 자존심이 높아 완성도를 추구해요.",
+      "말솜씨와 순발력이 뛰어나고, 작은 디테일에서 남다른 가치를 만들어 냅니다.",
+      "예민함이 지나쳐 스스로를 갉아먹지 않도록, '적당히 좋은 것'도 받아들이는 연습이 필요해요."
+    ],
+    newYear:{
+      keyword:"도전이 단단한 빛을 만드는 해 — 변화가 와도 중심을 잃지 않으면 실력이 빛납니다.",
+      summary:"어려운 일을 뚫고 실력이 한 단계 성장하는 한 해입니다. 압박을 성장의 동력으로 바꾸면 빛나는 해가 됩니다.",
+      money:"어려움을 뚫고 실력으로 버는 해. 무리한 투자보다 나 자신에 대한 투자가 이득입니다.",
+      love:"강한 자극과 설렘이 오는 해. 감정 기복만 다스리면 인연이 깊어집니다.",
+      work:"새 무대에 도전하기 좋은 해. 압박을 성장의 동력으로 바꾸세요."
+    }
+  },
+  {
+    title:"임수", epithet:"강과 바다 · 넓고 깊은 물",
+    lines:[
+      "큰 강과 바다의 기운입니다. 스케일이 크고 지혜로우며, 흐르는 물처럼 어떤 환경에도 빠르게 적응해요.",
+      "새로운 것을 배우고 넓게 받아들이는 능력이 탁월하고, 큰 그림을 그리는 데 강합니다.",
+      "다만 흘러가기만 하다 자리 잡지 못할 수 있으니, 한 가지에 깊이 뿌리내리는 연습이 약점을 채워 줍니다."
+    ],
+    newYear:{
+      keyword:"재물과 명예가 함께 오는 해 — 성실함이 인정받고 수입이 늘지만, 주변과 나눌수록 더 오래갑니다.",
+      summary:"재물과 명예가 나란히 오르는 한 해입니다. 성실함이 인정받고 안정된 물길이 열리니, 주변과 나눌수록 오래갑니다.",
+      money:"안정된 재물과 명예가 함께 오는 해. 저축과 장기 계획이 빛납니다.",
+      love:"책임과 설렘이 함께 오는 해. 결혼과 약속을 논하기 좋습니다.",
+      work:"실력이 인정받는 해. 승진·이직·계약 모두 좋은 결실이 기대됩니다."
+    }
+  },
+  {
+    title:"계수", epithet:"이슬과 단비 · 맑고 섬세한 물",
+    lines:[
+      "맑은 이슬과 단비의 기운입니다. 섬세하고 총명하며, 직관과 공감 능력이 뛰어나 상대의 감정을 잘 읽어요.",
+      "겉으로는 조용해 보여도 속으로는 꿈과 계획이 많고, 한 번 결심하면 조용히 끝까지 해내는 끈기가 있습니다.",
+      "생각이 꼬리에 꼬리를 물 때는 몸을 움직이는 것이 가장 좋은 해독제예요."
+    ],
+    newYear:{
+      keyword:"생각을 현실로 옮기는 해 — 새로운 시도와 귀인을 만나되, 지출은 한 번 더 점검하세요.",
+      summary:"생각만 하던 일을 현실로 옮기는 한 해입니다. 새로운 시도와 귀인이 찾아오니, 씀씀이만 한 번 더 점검하세요.",
+      money:"새로운 수입원과 투자 기회가 열려요. 지출 관리가 재물의 열쇠입니다.",
+      love:"설레는 인연이 찾아오는 해. 감정에 휩쓸리지 않으면 더 좋은 인연을 만납니다.",
+      work:"새 도전의 해. 부업·이직·창업에 기회가 있지만 무리한 확장은 금물입니다."
+    }
+  }
+];
+
+/* 2027 심층 리포트 잠금 티저 3종 */
+const TEASER_ICONS = [
+  '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.5-9.3-8.8A5.3 5.3 0 0 1 12 6.3a5.3 5.3 0 0 1 9.3 5.4C19.2 16 12 20.5 12 20.5z"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7.5-7.5"/><path d="M14.5 7.5h6v6"/></svg>'
+];
+
+function buildTeasers() {
+  return [
+    {
+      icon:"ti-money",
+      title:"2027년 새해 재물운 & 월별 금전 흐름",
+      lead:"2027 정미년, 돈의 흐름은 상반기와 하반기의 결이 뚜렷하게 갈립니다.",
+      locked:"초반에는 예상치 못한 지출과 새 수입원이 함께 찾아옵니다. 계약과 문서를 다룰 때 한 번 더 확인하는 습관이 재물을 지켜 주며, 가을 이후에는 귀인의 소개로 수입의 물길이 넓어집니다. 월별로 들어오는 돈과 나가는 돈의 파도를 짚어 드립니다."
+    },
+    {
+      icon:"ti-love",
+      title:"2027년 연애운 · 귀인운 & 인연 시기",
+      lead:"올해 당신의 인연은 언제, 어떤 사람에게서 찾아올까요.",
+      locked:"지지에 숨은 인연의 기운과 배우자궁의 흐름을 함께 봅니다. 새 인연이 움직이는 달과, 곁에 있는 사람과 관계의 깊이가 달라지는 전환점을 짚어 드립니다. 나를 돕는 귀인의 띠와 어울리는 만남의 자리도 함께 안내합니다."
+    },
+    {
+      icon:"ti-work",
+      title:"직업·사업운 & 피해야 할 달 / 치고 나갈 달",
+      lead:"밀어 붙일 달과 물러설 달을 알면 한 해가 달라집니다.",
+      locked:"조직 안에서는 책임의 범위가 넓어지고, 독립이나 부업을 고민한다면 그 시기가 따로 있습니다. 승부를 걸기 좋은 달, 계약과 이동을 미뤄야 할 달, 결정을 서두르지 말아야 할 시기를 월별로 정리했습니다."
+    }
+  ];
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   유틸
+   ═══════════════════════════════════════════════════════════════ */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function elKo(key){
+  for (let i = 0; i < ELEMENTS.length; i++) if (ELEMENTS[i].key === key) return ELEMENTS[i].ko;
+  return key;
+}
+function fmtDate(str){
+  const p = String(str || "").split("-");
+  if (p.length !== 3) return str;
+  return p[0] + "." + p[1] + "." + p[2];
+}
+function priceText(){
+  // Intl 지원 여부와 무관하게 항상 "9,900원" 형태로 표시
+  return String(REPORT_PRICE).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+}
+function isValidDateStr(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  if (!m) return false;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (y < 1900 || mo < 1 || mo > 12 || d < 1 || d > 31) return false;
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+}
+function localTodayStr(){
+  const d = new Date();
+  const p = function(n){ return String(n).padStart(2, "0"); };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DOM · 상태
+   ═══════════════════════════════════════════════════════════════ */
+const formSection = $("formSection");
+const resultSection = $("resultSection");
+const stickyCta = $("stickyCta");
+const sajuForm = $("sajuForm");
+const nicknameEl = $("nickname");
+const birthDateEl = $("birthDate");
+const hourEl = $("birthHour");
+const formErr = $("formErr");
+const sheet = $("sheet");
+const sheetBackdrop = $("sheetBackdrop");
+const sheetInner = $("sheetInner");
+const sheetFormView = $("sheetFormView");
+const sheetDoneView = $("sheetDoneView");
+const applyForm = $("applyForm");
+const applyErr = $("applyErr");
+const payerNameEl = $("payerName");
+const contactEl = $("contact");
+const questionEl = $("question");
+
+const state = { chart:null, input:null, lastFocus:null, sending:false };
+
+/* ── 배경 원판 그리기(24절기 눈금 · 12지지 · 별) ── */
+function buildCosmos(){
+  const NS = "http://www.w3.org/2000/svg";
+  const ticks = $("ringTicks");
+  for (let i = 0; i < 24; i++) {
+    const a = i * 15 * Math.PI / 180;
+    const major = i % 2 === 0;
+    const r1 = 252, r2 = major ? 272 : 262;
+    const ln = document.createElementNS(NS, "line");
+    ln.setAttribute("x1", (320 + r1 * Math.sin(a)).toFixed(1));
+    ln.setAttribute("y1", (320 - r1 * Math.cos(a)).toFixed(1));
+    ln.setAttribute("x2", (320 + r2 * Math.sin(a)).toFixed(1));
+    ln.setAttribute("y2", (320 - r2 * Math.cos(a)).toFixed(1));
+    ln.setAttribute("stroke-opacity", major ? "0.34" : "0.2");
+    ticks.appendChild(ln);
+  }
+  const branches = $("ringBranches");
+  for (let i = 0; i < 12; i++) {
+    const a = i * 30 * Math.PI / 180;
+    const R = 224;
+    const tx = document.createElementNS(NS, "text");
+    tx.setAttribute("x", (320 + R * Math.sin(a)).toFixed(1));
+    tx.setAttribute("y", (320 - R * Math.cos(a)).toFixed(1));
+    tx.setAttribute("fill-opacity", "0.22");
+    tx.textContent = BRANCHES[i].hj;
+    branches.appendChild(tx);
+  }
+  const stars = $("ringStars");
+  let seed = 7;
+  function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (let i = 0; i < 46; i++) {
+    const x = rnd() * 640, y = rnd() * 640;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", x.toFixed(1));
+    c.setAttribute("cy", y.toFixed(1));
+    c.setAttribute("r", rnd() < 0.2 ? "1.4" : "0.8");
+    c.setAttribute("fill-opacity", (0.12 + rnd() * 0.42).toFixed(2));
+    stars.appendChild(c);
+  }
+}
+
+/* ── 시간 선택 옵션 ── */
+function buildHourOptions(){
+  HOURS.forEach(function(h, i){
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = h.short + " (" + h.range + ")";
+    hourEl.appendChild(o);
+  });
+}
+
+/* ── 진행 단계 표시 ── */
+function setSteps(phase){
+  const steps = document.querySelectorAll(".step");
+  const map = phase === "result"
+    ? {1:"done", 2:"active", 3:"locked"}
+    : {1:"active", 2:"", 3:""};
+  steps.forEach(function(el){
+    el.dataset.state = map[el.dataset.step] || "";
+  });
+}
+
+/* ── 성별 선택 ── */
+function setGender(g){
+  document.querySelectorAll(".seg-btn").forEach(function(b){
+    b.setAttribute("aria-checked", b.dataset.gender === g ? "true" : "false");
+  });
+}
+function getGender(){
+  const on = document.querySelector('.seg-btn[aria-checked="true"]');
+  return on ? on.dataset.gender : "";
+}
+
+/* ── 결과 렌더링 ── */
+function renderResult(input, chart){
+  const name = input.nickname || "손님";
+  $("resultName").textContent = name + "님의 2027 신년 사주";
+  const hourText = chart.hourKnown ? HOURS[chart.hourIdx].short : "시간 모름";
+  $("resultMeta").textContent =
+    "양력 " + fmtDate(input.dateStr) + " · " + hourText + " · " + input.gender + " · " + chart.zodiac + "띠";
+  $("dayGanjiChip").textContent = chart.dayGanji + "일주";
+
+  // 사주 원국 기둥
+  const pillarsHtml = chart.pillars.map(function(p){
+    const s = STEMS[p.stem], b = BRANCHES[p.branch];
+    const isDay = p.key === "day";
+    const stemGod = isDay ? "일간·나" : tenGod(chart.dayStem, p.stem);
+    const branchGod = tenGod(chart.dayStem, b.main);
+    return '<div class="pillar' + (isDay ? " is-day" : "") + '">' +
+      '<div class="pil-head">' + p.label + '</div>' +
+      '<div class="pil-god">' + stemGod + '</div>' +
+      '<div class="pil-char el-' + s.el + '">' + s.hj + '</div>' +
+      '<div class="pil-sub">' + s.ko + ' · ' + elKo(s.el) + '</div>' +
+      '<div class="pil-rule" aria-hidden="true"></div>' +
+      '<div class="pil-god">' + branchGod + '</div>' +
+      '<div class="pil-char el-' + b.el + '">' + b.hj + '</div>' +
+      '<div class="pil-sub">' + b.ko + ' · ' + elKo(b.el) + '</div>' +
+      '</div>';
+  }).join("");
+  const unknownHourHtml = chart.hourKnown ? "" :
+    '<div class="pillar is-unknown">' +
+      '<div class="pil-head">시주</div>' +
+      '<div class="pil-unknown">시간<br>모름</div>' +
+    '</div>';
+  $("pillars").innerHTML = pillarsHtml + unknownHourHtml;
+
+  // 오행 차트
+  const strongKo = elKo(chart.strongest), weakKo = elKo(chart.weakest);
+  $("ohaengSummary").textContent = chart.weakestIsZero
+    ? strongKo + " 기운이 가장 강하고, 원국에 " + weakKo + " 기운이 보이지 않아요."
+    : strongKo + " 기운이 가장 강하고, " + weakKo + " 기운이 가장 약해요.";
+
+  $("ohaengList").innerHTML = ELEMENTS.map(function(e){
+    const cnt = chart.counts[e.key];
+    const pct = Math.round(cnt / chart.total * 100);
+    return '<div class="oh-row">' +
+      '<div class="oh-label"><span class="hj ' + e.key + '">' + e.hj + '</span>' + e.ko + '</div>' +
+      '<div class="oh-track" role="img" aria-label="' + e.ko + ' ' + cnt + '개, ' + pct + '%">' +
+        '<div class="oh-fill ' + e.key + '" style="--w:' + pct + '%"></div>' +
+      '</div>' +
+      '<div class="oh-val">' + cnt + '<span>' + pct + '%</span></div>' +
+    '</div>';
+  }).join("");
+
+  // 일간 기질
+  const m = MASTERS[chart.dayStem];
+  const stem = STEMS[chart.dayStem];
+  const emblem = $("masterEmblem");
+  emblem.className = "master-emblem el-" + stem.el;
+  emblem.textContent = stem.hj;
+  $("masterTitle").innerHTML = esc(m.title) + " <small>" + esc(m.epithet) + "</small>";
+  $("masterLines").innerHTML = m.lines.map(function(line){
+    return "<p>" + esc(line) + "</p>";
+  }).join("");
+
+  // 2027 정미년 신년 총운 한눈에 보기
+  const ny = m.newYear;
+  $("nyKeyword").textContent = ny.keyword;
+  $("nySummary").textContent = ny.summary;
+  $("nyMoney").textContent = ny.money;
+  $("nyLove").textContent = ny.love;
+  $("nyWork").textContent = ny.work;
+
+  // 잠금 티저 3종
+  const teasers = buildTeasers();
+  $("teaserList").innerHTML = teasers.map(function(t, idx){
+    return '<article class="teaser-card" role="button" tabindex="0" data-open-sheet="1" aria-label="' +
+        esc(t.title) + ' 잠금 — 심층 리포트 신청 안내 보기">' +
+      '<div class="teaser-top">' +
+        '<div class="teaser-title-wrap">' +
+          '<span class="teaser-ico ' + t.icon + '" aria-hidden="true">' + TEASER_ICONS[idx] + '</span>' +
+          '<h4>' + esc(t.title) + '</h4>' +
+        '</div>' +
+        '<span class="lock-pill" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>잠금' +
+        '</span>' +
+      '</div>' +
+      '<p class="teaser-lead">' + esc(t.lead) + '</p>' +
+      '<div class="teaser-blur" aria-hidden="true"><p>' + esc(t.locked) + '</p></div>' +
+      '<p class="teaser-hint">탭해서 신청 안내 보기</p>' +
+    '</article>';
+  }).join("");
+}
+
+function showResult(input, chart){
+  state.input = input;
+  state.chart = chart;
+  renderResult(input, chart);
+  formSection.hidden = true;
+  resultSection.hidden = false;
+  stickyCta.hidden = false;
+  setSteps("result");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  toCtaButtons();
+}
+
+function computeFromInput(input){
+  const p = input.dateStr.split("-").map(Number);
+  return calcSaju(p[0], p[1], p[2], input.hourIdx);
+}
+
+/* ── 폼 제출 ── */
+sajuForm.addEventListener("submit", function(e){
+  e.preventDefault();
+  formErr.hidden = true;
+  const dateStr = birthDateEl.value;
+  const gender = getGender();
+  let msg = "";
+  if (!dateStr) msg = "생년월일을 입력해 주세요.";
+  else if (!isValidDateStr(dateStr)) msg = "생년월일을 다시 확인해 주세요.";
+  else if (dateStr > localTodayStr()) msg = "오늘 이전 날짜로 입력해 주세요.";
+  else if (!gender) msg = "성별을 선택해 주세요.";
+  if (msg) {
+    formErr.textContent = msg;
+    formErr.hidden = false;
+    formErr.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  const hVal = parseInt(hourEl.value, 10);
+  const input = {
+    nickname: nicknameEl.value.trim() || "손님",
+    gender: gender,
+    dateStr: dateStr,
+    hourIdx: (isNaN(hVal) || hVal < 0) ? null : hVal
+  };
+  showResult(input, computeFromInput(input));
+});
+
+/* 예시 사주 (가상 인물) */
+$("exampleBtn").addEventListener("click", function(){
+  nicknameEl.value = "달빛";
+  setGender("여");
+  birthDateEl.value = "1992-10-14";
+  hourEl.value = "4"; // 진시
+  formErr.hidden = true;
+  const input = { nickname:"달빛", gender:"여", dateStr:"1992-10-14", hourIdx:4 };
+  showResult(input, computeFromInput(input));
+});
+
+document.querySelectorAll(".seg-btn").forEach(function(b){
+  b.addEventListener("click", function(){ setGender(b.dataset.gender); });
+});
+
+$("againBtn").addEventListener("click", function(){
+  resultSection.hidden = true;
+  stickyCta.hidden = true;
+  formSection.hidden = false;
+  setSteps("input");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   바텀시트 · 신청 · 계좌 복사
+   ═══════════════════════════════════════════════════════════════ */
+function toCtaButtons(){
+  const label = "심층 사주 리포트 신청하기 (" + priceText() + ")";
+  $("ctaBtn").textContent = label;
+  $("stickyBtn").textContent = label;
+  $("priceCta").textContent = priceText();
+}
+
+function fillPaymentInfo(){
+  document.querySelectorAll('[data-pay="amount"]').forEach(function(el){ el.textContent = priceText(); });
+  document.querySelectorAll('[data-pay="bankName"]').forEach(function(el){ el.textContent = PAYMENT.bankName; });
+  document.querySelectorAll('[data-pay="bankNum"]').forEach(function(el){ el.textContent = PAYMENT.accountNumber; });
+  document.querySelectorAll('[data-pay="holder"]').forEach(function(el){
+    el.textContent = PAYMENT.accountHolder ? ("예금주 " + PAYMENT.accountHolder) : "";
+    el.hidden = !PAYMENT.accountHolder;
+  });
+  const hasKakao = !!(PAYMENT.kakaoPayLink && !/설정 예정/.test(PAYMENT.kakaoPayLink));
+  document.querySelectorAll('[data-pay-row="kakao"]').forEach(function(el){ el.hidden = !hasKakao; });
+  document.querySelectorAll('[data-pay="kakao"]').forEach(function(el){ el.textContent = PAYMENT.kakaoPayLink || ""; });
+  const placeholder = /설정 예정/.test(PAYMENT.accountNumber || "");
+  document.querySelectorAll('[data-pay="status"]').forEach(function(el){
+    el.hidden = !placeholder;
+    el.textContent = "입금 계좌는 현재 준비 중이에요. 신청 내용은 접수되며, 계좌 안내가 열리면 연락처로 알려 드립니다.";
+  });
+}
+
+function legacyCopy(text){
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+
+let copyTimer = null;
+function selectAccountText(){
+  // 클립보드 API가 막힌 화면(앱 웹뷰)에서는 계좌번호를 전체 선택해 두어 길게 눌러 복사할 수 있게 함
+  try {
+    let el = document.querySelector("#sheetFormView:not([hidden]) [data-pay='bankNum']");
+    if (!el) el = document.querySelector("#sheetDoneView:not([hidden]) [data-pay='bankNum']");
+    if (!el) el = document.querySelector("[data-pay='bankNum']");
+    if (!el) return;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch (e) {}
+}
+async function handleCopyAccount(){
+  const text = PAYMENT.accountDigits || String(PAYMENT.accountNumber || "").replace(/[^0-9]/g, "");
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (e) { ok = false; }
+  if (!ok) ok = legacyCopy(text);
+  if (!ok) selectAccountText();
+
+  document.querySelectorAll("[data-copy-account]").forEach(function(b){
+    b.classList.toggle("done", ok);
+    b.textContent = ok ? "복사했어요" : "번호를 길게 눌러 복사";
+  });
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(function(){
+    document.querySelectorAll("[data-copy-account]").forEach(function(b){
+      b.classList.remove("done");
+      b.textContent = "계좌번호 복사";
+    });
+  }, 2200);
+}
+
+function fillSheetHeader(){
+  $("sheetSub").innerHTML = esc(state.input.nickname || "손님") + "님의 2027 정미년 신년 리포트 · <strong>" + esc(priceText()) + "</strong>";
+  const c = state.chart;
+  let line = c.yearGanji + "년 " + c.monthGanji + "월 " + c.dayGanji + "일";
+  if (c.hourGanji) line += " " + c.hourGanji + "시";
+  const hourText = c.hourKnown ? HOURS[c.hourIdx].short : "시간 모름";
+  $("sheetSummary").textContent = "양력 " + fmtDate(state.input.dateStr) + " " + hourText + " · " + state.input.gender + " · " + line;
+}
+
+function openSheet(){
+  if (!state.chart) return;
+  fillSheetHeader();
+  fillPaymentInfo();
+  sheetFormView.hidden = false;
+  sheetDoneView.hidden = true;
+  applyErr.hidden = true;
+  applyForm.reset();
+  const noteText = SUBMIT_ENDPOINT ? LIVE_NOTE : DEMO_NOTE;
+  $("demoNote").hidden = !noteText;
+  $("demoNote").textContent = noteText;
+
+  state.lastFocus = document.activeElement;
+  sheet.classList.add("open");
+  sheetBackdrop.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+  document.body.classList.add("locked");
+  sheetInner.scrollTop = 0;
+  setTimeout(function(){ $("sheetClose").focus({ preventScroll: true }); }, 80);
+}
+
+function closeSheet(){
+  sheet.classList.remove("open");
+  sheetBackdrop.classList.remove("open");
+  sheet.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("locked");
+  if (state.lastFocus && typeof state.lastFocus.focus === "function") {
+    try { state.lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+}
+
+document.addEventListener("click", function(e){
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if (t.closest("[data-copy-account]")) { handleCopyAccount(); return; }
+  if (t.closest("[data-open-sheet]") || t.closest("#ctaBtn") || t.closest("#stickyBtn")) {
+    openSheet();
+  }
+});
+document.addEventListener("keydown", function(e){
+  const card = e.target.closest ? e.target.closest(".teaser-card") : null;
+  if (card && (e.key === "Enter" || e.key === " ")) {
+    e.preventDefault();
+    openSheet();
+  }
+});
+$("sheetClose").addEventListener("click", closeSheet);
+$("doneClose").addEventListener("click", closeSheet);
+sheetBackdrop.addEventListener("click", closeSheet);
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet();
+  if (e.key === "Tab" && sheet.classList.contains("open")) {
+    const f = sheet.querySelectorAll('button:not([disabled]), input, textarea, select, [tabindex="0"]');
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+function makeAppNo(){
+  const d = new Date();
+  const p = function(n){ return String(n).padStart(2, "0"); };
+  const r = Math.floor(1000 + Math.random() * 9000);
+  return "SJ-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + r;
+}
+
+function renderDone(payload){
+  const c = state.chart, i = state.input;
+  $("doneNo").textContent = payload.number;
+  const hourText = c.hourKnown ? HOURS[c.hourIdx].short : "시간 모름";
+  const ganji = c.yearGanji + " · " + c.monthGanji + " · " + c.dayGanji + (c.hourGanji ? " · " + c.hourGanji : "");
+  const m = MASTERS[c.dayStem];
+  const rows = [
+    ["사주", "양력 " + fmtDate(i.dateStr) + " " + hourText + " (" + i.gender + ")"],
+    ["사주 원국", ganji],
+    ["일간", m.title + " (" + STEMS[c.dayStem].hj + ")"],
+    ["입금자명", payload.payerName],
+    ["연락처", payload.contact]
+  ];
+  if (payload.question) rows.push(["궁금한 점", payload.question]);
+  rows.push(["결제 금액", priceText()]);
+  $("doneList").innerHTML = rows.map(function(r){
+    return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+  }).join("");
+  $("doneContact").textContent = payload.contact;
+  fillPaymentInfo();
+  sheetFormView.hidden = true;
+  sheetDoneView.hidden = false;
+  sheetInner.scrollTop = 0;
+}
+
+applyForm.addEventListener("submit", async function(e){
+  e.preventDefault();
+  if (state.sending) return;
+  applyErr.hidden = true;
+  const payerName = payerNameEl.value.trim();
+  const contact = contactEl.value.trim();
+  const question = questionEl.value.trim();
+  let msg = "";
+  if (!payerName) msg = "입금자명을 입력해 주세요.";
+  else if (!contact) msg = "리포트를 받을 연락처를 입력해 주세요.";
+  else if (contact.indexOf("@") !== -1 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) msg = "이메일 주소 형식을 확인해 주세요.";
+  else if (contact.indexOf("@") === -1 && contact.length < 3) msg = "카톡 ID 또는 이메일을 정확히 입력해 주세요.";
+  if (msg) {
+    applyErr.textContent = msg;
+    applyErr.hidden = false;
+    applyErr.scrollIntoView({ block: "nearest" });
+    return;
+  }
+
+  const c = state.chart, i = state.input;
+  const payload = {
+    number: makeAppNo(),
+    submittedAt: new Date().toISOString(),
+    report: {
+      nickname: i.nickname, gender: i.gender, birthDate: i.dateStr,
+      birthHour: c.hourKnown ? HOURS[c.hourIdx].short : "모름",
+      yearPillar: c.yearGanji, monthPillar: c.monthGanji, dayPillar: c.dayGanji, hourPillar: c.hourGanji || null,
+      dayMaster: MASTERS[c.dayStem].title
+    },
+    price: REPORT_PRICE,
+    payerName: payerName,
+    contact: contact,
+    question: question
+  };
+
+  state.sending = true;
+  const btn = $("applySubmit");
+  btn.disabled = true;
+  btn.textContent = "접수 중…";
+
+  if (SUBMIT_ENDPOINT) {
+    try {
+      const hourText = c.hourKnown ? HOURS[c.hourIdx].short : "모름";
+      const sajuInfo = [
+        (i.nickname || "손님"),
+        i.gender,
+        "양력 " + fmtDate(i.dateStr) + " " + hourText,
+        c.yearGanji + " " + c.monthGanji + " " + c.dayGanji + (c.hourGanji ? " " + c.hourGanji : ""),
+        MASTERS[c.dayStem].title + "(" + STEMS[c.dayStem].hj + ")"
+      ].join(" / ");
+      const fd = new FormData();
+      fd.append(FORM_ENTRIES.receiptNo, payload.number);
+      fd.append(FORM_ENTRIES.sajuInfo, sajuInfo);
+      fd.append(FORM_ENTRIES.payerName, payload.payerName);
+      fd.append(FORM_ENTRIES.contact, payload.contact);
+      fd.append(FORM_ENTRIES.question, payload.question || "없음");
+      fd.append(FORM_ENTRIES.amount, priceText());
+      await fetch(SUBMIT_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        body: fd
+      });
+    } catch (err) {}
+  }
+  try { sessionStorage.setItem("saju_last_application", JSON.stringify(payload)); } catch (err) {}
+
+  renderDone(payload);
+  state.sending = false;
+  btn.disabled = false;
+  btn.textContent = "신청 접수하기";
+});
+
+/* ═══════════════════════════════════════════════════════════════
+   초기화
+   ═══════════════════════════════════════════════════════════════ */
+buildCosmos();
+buildHourOptions();
+birthDateEl.max = localTodayStr();
+toCtaButtons();
+fillPaymentInfo();
+setSteps("input");
+
+// 테스트·디버깅용 노출
+window.SajuEngine = { calcSaju: calcSaju, tenGod: tenGod, solarLongitude: solarLongitude, julianDayUT: julianDayUT };
+
+})();
+</script>
+</body>
+</html>
