@@ -603,9 +603,11 @@ button,input,select,textarea{font-family:inherit}
 .review-quote{margin:0;font-size:14px;font-weight:600;line-height:1.64;color:#3A3122;word-break:keep-all}
 .review-quote .rq{color:#A8823F;font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0 1px}
 .review-shot{
-  position:relative;display:block;margin-top:10px;height:116px;
+  position:relative;display:block;margin-top:10px;aspect-ratio:720/232;
   border-radius:11px;overflow:hidden;border:1px solid #E0D2B4;background:#ABC0D1;
 }
+.review-card[data-review-open="2"] .review-shot{aspect-ratio:720/200}
+.review-card[data-review-open="3"] .review-shot{aspect-ratio:720/156}
 .review-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .review-open{
   margin-top:9px;display:flex;align-items:center;justify-content:center;gap:6px;
