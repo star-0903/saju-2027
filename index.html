@@ -399,14 +399,87 @@ button,input,select,textarea{font-family:inherit}
 .footnote{margin:26px 4px 0;font-size:12px;color:#857F70;line-height:1.7;word-break:keep-all}
 .footnote strong{color:#B9AE93;font-weight:600}
 
-/* ── 하단 고정 CTA ── */
+/* ── 하단 고정 CTA (항상 따라다니는 결제 바) ── */
 .sticky-cta{
-  position:fixed;z-index:40;left:0;right:0;bottom:0;
-  padding:14px 16px calc(12px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg, rgba(11,16,32,0) 0%, rgba(11,16,32,.92) 36%, #0B1020 100%);
+  position:fixed;z-index:45;left:0;right:0;bottom:0;
+  padding:12px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, rgba(11,16,32,0) 0%, rgba(11,16,32,.94) 30%, #0B1020 100%);
   pointer-events:none;
+  transition:opacity .2s ease, visibility .2s ease;
 }
-.sticky-cta .btn{pointer-events:auto;max-width:424px;margin:0 auto;min-height:52px;font-size:16px}
+.sticky-bar{
+  pointer-events:auto;max-width:424px;margin:0 auto;
+  display:flex;align-items:center;gap:10px;
+  padding:9px 10px 9px 14px;border-radius:18px;
+  background:linear-gradient(135deg, rgba(27,34,56,.98), rgba(15,22,41,.98));
+  border:1px solid rgba(212,175,106,.55);
+  box-shadow:0 14px 30px -10px rgba(0,0,0,.7);
+}
+.sticky-price{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:0 0 auto;width:max-content;min-width:0;line-height:1.25}
+.sticky-eb{font-size:10.5px;font-weight:700;color:#EBCB85;white-space:nowrap;letter-spacing:.01em}
+.sticky-amount{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.sticky-amount strong,.sticky-amount s{flex:0 0 auto;white-space:nowrap}
+.sticky-amount strong{font-family:var(--serif);font-size:19px;font-weight:700;color:#F7E7C0}
+.sticky-amount s{font-size:11px;font-weight:600;color:#9A927E;text-decoration-color:#B23A32;text-decoration-thickness:1.5px}
+.sticky-cta .btn{flex:1 1 auto;min-height:48px;padding:8px 10px;margin:0;border-radius:14px;font-size:15px;white-space:nowrap}
+body.sheet-open .sticky-cta,body.shot-open .sticky-cta{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ── 무료·정밀 선택 토글 ── */
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:2px 0 14px}
+.mode-btn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  padding:12px 12px 11px;border-radius:16px;border:1.5px solid rgba(212,175,106,.32);
+  background:rgba(18,26,48,.82);color:#D8CFB8;text-align:left;cursor:pointer;
+  font-family:inherit;line-height:1.3;min-width:0;outline:none;
+  transition:border-color .15s, background .15s, transform .12s, box-shadow .15s;
+}
+.mode-btn:active{transform:scale(.98)}
+.mode-btn:focus-visible{outline:2px solid #E8C57F;outline-offset:2px}
+.mode-kicker{font-size:10.5px;font-weight:700;color:#C9A961;letter-spacing:.01em;line-height:1.35}
+.mode-kicker s{color:#9A927E;text-decoration-color:#B23A32;text-decoration-thickness:1.5px;margin-left:3px;font-weight:600}
+.mode-name{font-family:var(--serif);font-size:15.5px;font-weight:700;color:#EFE6CE;word-break:keep-all}
+.mode-sub{font-size:11px;color:#9C9380;line-height:1.4;word-break:keep-all}
+.mode-btn[aria-pressed="true"]{border-color:rgba(240,210,143,.9);background:linear-gradient(160deg, rgba(60,48,22,.72), rgba(24,30,52,.92));box-shadow:0 0 0 3px rgba(212,175,106,.16)}
+.mode-btn[aria-pressed="true"] .mode-name{color:#F7E7C0}
+.mode-btn--paid{border-color:rgba(212,175,106,.55);background:linear-gradient(160deg, rgba(212,175,106,.2), rgba(20,28,51,.88))}
+.mode-btn--paid .mode-name{color:#F7E7C0}
+
+/* ── 무료 결과 안 블러 잠금 배너 ── */
+.ny-lock{
+  display:flex;flex-direction:column;gap:5px;width:100%;padding:11px 12px 10px;margin:8px 0 10px;
+  border-radius:12px;border:1px dashed rgba(212,175,106,.6);cursor:pointer;text-align:left;
+  background:linear-gradient(135deg, rgba(212,175,106,.17), rgba(17,24,44,.62));
+  color:#F4EAD2;font-family:inherit;outline:none;
+  transition:transform .12s ease, border-color .15s, box-shadow .15s;
+}
+.ny-lock:active{transform:scale(.985)}
+.ny-lock:hover{border-color:rgba(240,210,143,.9)}
+.ny-lock:focus-visible{outline:2px solid #E8C57F;outline-offset:2px}
+.ny-lock-head{display:flex;align-items:flex-start;gap:7px;font-size:13px;font-weight:700;color:#F7E7C0;line-height:1.45;word-break:keep-all}
+.ny-lock-head svg{flex:0 0 14px;width:14px;height:14px;margin-top:2px;fill:none;stroke:#F0D28F;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ny-lock-blur{position:relative;display:block;overflow:hidden;max-height:22px}
+.ny-lock-blur span{display:block;font-size:12.5px;line-height:1.75;color:#C9C1AC;filter:blur(4px);opacity:.72;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ny-lock-blur::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, rgba(16,23,42,0) 40%, rgba(16,23,42,.8) 100%)}
+.ny-lock-cta{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:#EBCB85;line-height:1.35}
+.ny-rows .ny-lock:last-child{margin-bottom:2px}
+.teaser-special{margin-top:14px}
+
+/* ── 바텀시트 간이 사주 정보 입력 ── */
+.sheet-saju{padding:12px 13px 4px;margin:0 0 14px;border-radius:14px;background:#FCF8F0;border:1px solid #D9C49A}
+.sheet-saju-title{margin:0 0 12px;font-family:var(--serif);font-size:16px;font-weight:700;color:#2A2218;line-height:1.4}
+.sheet-saju-title span{display:block;margin-top:2px;font-family:var(--sans);font-size:11.5px;font-weight:500;color:#8A7C63}
+#sheetFormView input[type="date"],#sheetFormView select{
+  width:100%;height:50px;border:1px solid var(--paper-line);background:#FFFDF7;color:var(--paper-ink);
+  border-radius:12px;padding:0 14px;font-size:16px;outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+#sheetFormView input[type="date"]{-webkit-appearance:none;appearance:none;display:block}
+#sheetFormView select{
+  -webkit-appearance:none;appearance:none;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236A5D48' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:15px;
+}
+#sheetFormView input:focus,#sheetFormView select:focus,#sheetFormView textarea:focus{border-color:#A8823F;box-shadow:0 0 0 3px rgba(180,143,74,.22)}
 
 /* ── 신청 바텀시트 ── */
 .sheet-backdrop{
@@ -759,6 +832,20 @@ button,input,select,textarea{font-family:inherit}
     </div>
   </nav>
 
+  <!-- 무료 사주 / 정밀 사주 선택 -->
+  <div class="mode-switch" role="group" aria-label="무료 사주와 정밀 사주 중 선택">
+    <button type="button" class="mode-btn" id="modeFree" aria-pressed="true">
+      <span class="mode-kicker">무료 먼저</span>
+      <strong class="mode-name">무료 사주 보기</strong>
+      <span class="mode-sub">생년월일시만 넣으면 바로</span>
+    </button>
+    <button type="button" class="mode-btn mode-btn--paid" id="modeFull" aria-pressed="false">
+      <span class="mode-kicker"><span data-eb-only>1/31까지 </span><span data-price="current">4,950원</span><s data-eb-only data-eb="orig">9,900원</s></span>
+      <strong class="mode-name">정밀 사주 100쪽</strong>
+      <span class="mode-sub">바로 신청하기 →</span>
+    </button>
+  </div>
+
   <!-- ═══════════ Step 1. 생년월일시 입력 ═══════════ -->
   <section id="formSection" class="paper form-card" aria-labelledby="formTitle">
     <h2 id="formTitle" class="paper-title">생년월일시를 알려 주세요</h2>
@@ -845,8 +932,23 @@ button,input,select,textarea{font-family:inherit}
         <p class="ny-summary" id="nySummary"></p>
         <div class="ny-rows">
           <div class="ny-row"><span class="ny-tag money">재물운</span><p id="nyMoney"></p></div>
+          <button type="button" class="ny-lock" data-open-sheet="1" aria-label="2027년 돈 제일 잘 들어오는 달과 조심할 달 — 정밀 100쪽에서 확인, 신청 안내 보기">
+            <span class="ny-lock-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>2027년 돈 제일 잘 들어오는 달 · 조심할 달</span></span>
+            <span class="ny-lock-blur" aria-hidden="true"><span>가장 크게 들어오는 달은 ○월, 지출이 몰리는 달은 ○월입니다. 계약과 투자 타이밍, 돈을 지키는 습관까지 월별로 짚어 드려요.</span></span>
+            <span class="ny-lock-cta">정밀 100쪽에서 확인 →</span>
+          </button>
           <div class="ny-row"><span class="ny-tag love">연애운</span><p id="nyLove"></p></div>
+          <button type="button" class="ny-lock" data-open-sheet="1" aria-label="2027년 인연과 귀인이 들어오는 시기, 피해야 할 타입 — 정밀 100쪽에서 확인, 신청 안내 보기">
+            <span class="ny-lock-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>2027년 인연·귀인 들어오는 시기 &amp; 피해야 할 타입</span></span>
+            <span class="ny-lock-blur" aria-hidden="true"><span>인연이 움직이는 달은 ○월과 ○월, 조심해야 할 타입은 ○○입니다. 곁의 사람과 관계가 깊어지는 전환점도 함께 봅니다.</span></span>
+            <span class="ny-lock-cta">정밀 100쪽에서 확인 →</span>
+          </button>
           <div class="ny-row"><span class="ny-tag work">일·직업운</span><p id="nyWork"></p></div>
+          <button type="button" class="ny-lock" data-open-sheet="1" aria-label="이직·계약·확장 골든타임 월별 타이밍 — 정밀 100쪽에서 확인, 신청 안내 보기">
+            <span class="ny-lock-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>이직·계약·확장 골든타임 월별 타이밍</span></span>
+            <span class="ny-lock-blur" aria-hidden="true"><span>치고 나갈 달은 ○월과 ○월, 계약과 이동을 미뤄야 할 달은 ○월입니다. 승부를 걸기 좋은 시기와 피해야 할 달을 정리했어요.</span></span>
+            <span class="ny-lock-cta">정밀 100쪽에서 확인 →</span>
+          </button>
         </div>
       </div>
       <button type="button" class="share-btn" id="shareBtn">
@@ -864,7 +966,19 @@ button,input,select,textarea{font-family:inherit}
       </h3>
       <p class="teaser-sub">새해 재물운 · 연애운 · 직업운, 한 해의 흐름을 월별로 짚어 드려요. 1부~10부 100쪽 완간본 PDF예요.</p>
       <div id="teaserList" class="teaser-list"></div>
+      <button type="button" class="ny-lock teaser-special" data-open-sheet="1" aria-label="황금기 대운 그날의 나 미래 하루 스토리 — 정밀 100쪽에서 확인, 신청 안내 보기">
+        <span class="ny-lock-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>★ 황금기 대운 ‘그날의 나’ 미래 하루 스토리</span></span>
+        <span class="ny-lock-blur" aria-hidden="true"><span>2033년 어느 화요일 아침부터 저녁까지 — 그날의 내가 보내는 하루를 시간대별로 그려 드립니다.</span></span>
+        <span class="ny-lock-cta">정밀 100쪽에서 확인 →</span>
+      </button>
     </section>
+
+    <div class="again-wrap" id="againWrap" hidden>
+      <button type="button" class="btn btn-ghost-dark" id="againBtn">다른 생년월일로 보기</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ 미리보기 · 샘플 · 후기 · 가격 (첫 화면부터 항상 노출) ═══════════ -->
 
     <!-- 실제 리포트 1페이지 예시 미리보기 -->
     <section class="sample-block" aria-labelledby="sampleTitle">
@@ -1067,10 +1181,6 @@ button,input,select,textarea{font-family:inherit}
       </div>
     </div>
 
-    <div class="again-wrap">
-      <button type="button" class="btn btn-ghost-dark" id="againBtn">다른 생년월일로 보기</button>
-    </div>
-
     <p class="footnote">
       <strong>계산 기준</strong><br>
       · 한국 표준시(KST) 기준이며 연도는 입춘, 월은 24절기의 태양 황경(황도 30° 구간)으로 나눕니다.<br>
@@ -1080,15 +1190,20 @@ button,input,select,textarea{font-family:inherit}
       · 신년 총운은 일간(나)과 2027 정미년 간지의 십성 관계를 바탕으로 요약한 무료 풀이입니다.<br>
       · © 2026 별헤는 밤
     </p>
-  </section>
 </main>
 
 <!-- 토스트 알림 -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 하단 고정 CTA -->
-<div class="sticky-cta" id="stickyCta" hidden>
-  <button type="button" class="btn btn-gold" id="stickyBtn">정밀 사주 리포트 신청하기 (4,950원)</button>
+<!-- 하단 고정 CTA (항상 따라다니는 결제 바) -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-bar">
+    <div class="sticky-price">
+      <span class="sticky-eb" data-eb-only>1/31까지 얼리버드</span>
+      <span class="sticky-amount"><strong data-price="current">4,950원</strong><s data-eb-only data-eb="orig">9,900원</s></span>
+    </div>
+    <button type="button" class="btn btn-gold" id="stickyBtn">정밀 사주 100쪽 신청</button>
+  </div>
 </div>
 
 <!-- 신청 바텀시트 -->
@@ -1140,6 +1255,31 @@ button,input,select,textarea{font-family:inherit}
       </div>
 
       <form id="applyForm" novalidate>
+        <div class="sheet-saju" id="sheetSajuFields" hidden>
+          <h3 class="sheet-saju-title">사주 정보 <span>정밀 리포트에 꼭 필요한 생년월일시예요</span></h3>
+          <div class="field">
+            <label for="sheetNickname">이름 (닉네임) <span class="opt">선택</span></label>
+            <input id="sheetNickname" type="text" maxlength="20" autocomplete="nickname" placeholder="불러 드릴 이름 (예: 달빛)">
+          </div>
+          <div class="field">
+            <label for="sheetGender">성별 <span class="req">*</span></label>
+            <select id="sheetGender">
+              <option value="">선택해 주세요</option>
+              <option value="남">남</option>
+              <option value="여">여</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sheetBirthDate">생년월일 <span class="hint">양력</span> <span class="req">*</span></label>
+            <input id="sheetBirthDate" type="date" min="1900-01-01">
+          </div>
+          <div class="field">
+            <label for="sheetBirthHour">태어난 시간 <span class="hint">12지시</span></label>
+            <select id="sheetBirthHour">
+              <option value="-1">모름 (시간을 몰라요)</option>
+            </select>
+          </div>
+        </div>
         <div class="field">
           <label for="payerName">입금자명 <span class="req">*</span></label>
           <input id="payerName" type="text" maxlength="30" autocomplete="name" placeholder="입금하실 때의 이름">
@@ -1689,6 +1829,14 @@ function localTodayStr(){
 const formSection = $("formSection");
 const resultSection = $("resultSection");
 const stickyCta = $("stickyCta");
+const againWrap = $("againWrap");
+const modeFreeBtn = $("modeFree");
+const modeFullBtn = $("modeFull");
+const sheetSajuFields = $("sheetSajuFields");
+const sheetNicknameEl = $("sheetNickname");
+const sheetGenderEl = $("sheetGender");
+const sheetBirthDateEl = $("sheetBirthDate");
+const sheetBirthHourEl = $("sheetBirthHour");
 const sajuForm = $("sajuForm");
 const nicknameEl = $("nickname");
 const birthDateEl = $("birthDate");
@@ -1755,7 +1903,18 @@ function buildHourOptions(){
     o.value = String(i);
     o.textContent = h.short + " (" + h.range + ")";
     hourEl.appendChild(o);
+    const so = document.createElement("option");
+    so.value = String(i);
+    so.textContent = h.short + " (" + h.range + ")";
+    sheetBirthHourEl.appendChild(so);
   });
+}
+
+/* ── 무료·정밀 선택 토글 ── */
+function setMode(mode){
+  const free = mode !== "full";
+  modeFreeBtn.setAttribute("aria-pressed", free ? "true" : "false");
+  modeFullBtn.setAttribute("aria-pressed", free ? "false" : "true");
 }
 
 /* ── 진행 단계 표시 ── */
@@ -1878,7 +2037,8 @@ function showResult(input, chart){
   renderResult(input, chart);
   formSection.hidden = true;
   resultSection.hidden = false;
-  stickyCta.hidden = false;
+  againWrap.hidden = false;
+  setMode("free");
   setSteps("result");
   window.scrollTo({ top: 0, behavior: "smooth" });
   fillPricing();
@@ -1932,11 +2092,32 @@ document.querySelectorAll(".seg-btn").forEach(function(b){
 });
 
 $("againBtn").addEventListener("click", function(){
+  state.chart = null;
+  state.input = null;
   resultSection.hidden = true;
-  stickyCta.hidden = true;
+  againWrap.hidden = true;
   formSection.hidden = false;
   setSteps("input");
   window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* 상단 선택 토글 — 무료 사주 먼저 보기 / 정밀 사주 100쪽 바로 신청 */
+function focusFreeForm(){
+  setMode("free");
+  if (resultSection.hidden === false) return;
+  formSection.hidden = false;
+  const anchor = document.getElementById("formTitle") || formSection;
+  anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(function(){
+    try { (birthDateEl.value ? $("freeBtn") : nicknameEl).focus({ preventScroll: true }); } catch (e) {}
+  }, 320);
+}
+modeFreeBtn.addEventListener("click", focusFreeForm);
+modeFullBtn.addEventListener("click", function(){
+  setMode("full");
+  // 첫 화면에서 바로 신청할 때는 이전 사주를 지우고 시트 안에서 현재 폼 값을 이어받아 입력
+  if (resultSection.hidden) { state.chart = null; state.input = null; }
+  openSheet();
 });
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1949,7 +2130,7 @@ function fillPricing(){
   const orig = formatWon(ORIGINAL_PRICE);
   const label = "정밀 사주 리포트 신청하기 (" + cur + ")";
   $("ctaBtn").textContent = label;
-  $("stickyBtn").textContent = label;
+  $("stickyBtn").textContent = "정밀 사주 100쪽 신청";
   $("priceCta").textContent = cur;
   $("priceOrig").textContent = orig;
   document.querySelectorAll("[data-eb-only]").forEach(function(el){ el.hidden = !hasDiscount; });
@@ -2099,22 +2280,49 @@ async function handleCopyAccount(){
 }
 
 function fillSheetHeader(){
-  $("sheetSub").innerHTML = esc(state.input.nickname || "손님") + "님의 2027 정미년 정밀 사주 분석서 · <strong>" + esc(priceText()) + "</strong>";
-  const c = state.chart;
-  let line = c.yearGanji + "년 " + c.monthGanji + "월 " + c.dayGanji + "일";
-  if (c.hourGanji) line += " " + c.hourGanji + "시";
-  const hourText = c.hourKnown ? HOURS[c.hourIdx].short : "시간 모름";
-  $("sheetSummary").textContent = "양력 " + fmtDate(state.input.dateStr) + " " + hourText + " · " + state.input.gender + " · " + line;
+  if (state.chart && state.input) {
+    const nickName = (state.input.nickname && state.input.nickname !== "손님") ? state.input.nickname + "님의 " : "";
+    $("sheetSub").innerHTML = esc(nickName) + "2027 정미년 정밀 사주 분석서 · <strong>" + esc(priceText()) + "</strong>";
+    const c = state.chart;
+    let line = c.yearGanji + "년 " + c.monthGanji + "월 " + c.dayGanji + "일";
+    if (c.hourGanji) line += " " + c.hourGanji + "시";
+    const hourText = c.hourKnown ? HOURS[c.hourIdx].short : "시간 모름";
+    $("sheetSummary").textContent = "양력 " + fmtDate(state.input.dateStr) + " " + hourText + " · " + state.input.gender + " · " + line;
+  } else {
+    $("sheetSub").innerHTML = "2027 정미년 정밀 사주 분석서 · <strong>" + esc(priceText()) + "</strong>";
+    $("sheetSummary").textContent = "아래 사주 정보(생년월일시)를 입력하시면 신청서에 함께 담아 보내 드립니다.";
+  }
+}
+
+/* 간이 사주 정보 칸을 메인 폼에 이미 입력한 값으로 채워 둠 */
+function syncSheetFieldsFromForm(){
+  if (!sheetNicknameEl.value) sheetNicknameEl.value = nicknameEl.value;
+  if (!sheetGenderEl.value) sheetGenderEl.value = getGender();
+  if (!sheetBirthDateEl.value) sheetBirthDateEl.value = birthDateEl.value;
+  if (sheetBirthHourEl.value === "-1" && hourEl.value !== "-1") sheetBirthHourEl.value = hourEl.value;
 }
 
 function openSheet(){
-  if (!state.chart) return;
-  fillSheetHeader();
+  // 첫 화면에서 신청할 때, 예전 사주가 남아 있어도 지금 폼 값과 다르면 새로 받음(빈 값·엉뚱한 사주 전송 방지)
+  if (resultSection.hidden && state.input) {
+    const hv = parseInt(hourEl.value, 10);
+    const hIdx = (isNaN(hv) || hv < 0) ? null : hv;
+    const nm = nicknameEl.value.trim() || "손님";
+    const g = getGender();
+    if (birthDateEl.value !== state.input.dateStr || g !== state.input.gender || hIdx !== state.input.hourIdx || nm !== state.input.nickname) {
+      state.chart = null;
+      state.input = null;
+    }
+  }
   fillPaymentInfo();
   sheetFormView.hidden = false;
   sheetDoneView.hidden = true;
   applyErr.hidden = true;
   applyForm.reset();
+  const direct = !(state.chart && state.input);
+  sheetSajuFields.hidden = !direct;
+  if (direct) syncSheetFieldsFromForm();
+  fillSheetHeader();
   const noteText = SUBMIT_ENDPOINT ? LIVE_NOTE : DEMO_NOTE;
   $("demoNote").hidden = !noteText;
   $("demoNote").textContent = noteText;
@@ -2124,6 +2332,7 @@ function openSheet(){
   sheetBackdrop.classList.add("open");
   sheet.setAttribute("aria-hidden", "false");
   document.body.classList.add("locked");
+  document.body.classList.add("sheet-open");
   sheetInner.scrollTop = 0;
   setTimeout(function(){ $("sheetClose").focus({ preventScroll: true }); }, 80);
 }
@@ -2133,6 +2342,8 @@ function closeSheet(){
   sheetBackdrop.classList.remove("open");
   sheet.setAttribute("aria-hidden", "true");
   document.body.classList.remove("locked");
+  document.body.classList.remove("sheet-open");
+  if (resultSection.hidden) setMode("free");
   if (state.lastFocus && typeof state.lastFocus.focus === "function") {
     try { state.lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -2254,6 +2465,7 @@ function openShot(key){
   shotModal.classList.add("open");
   shotModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("locked");
+  document.body.classList.add("shot-open");
   setTimeout(function(){ $("shotClose").focus({ preventScroll:true }); }, 60);
 }
 
@@ -2261,6 +2473,7 @@ function closeShot(){
   if (!shotModal.classList.contains("open")) return;
   shotModal.classList.remove("open");
   shotModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("shot-open");
   if (!sheet.classList.contains("open")) document.body.classList.remove("locked");
   if (shotLastFocus && typeof shotLastFocus.focus === "function") {
     try { shotLastFocus.focus({ preventScroll:true }); } catch (e) {}
@@ -2337,7 +2550,39 @@ applyForm.addEventListener("submit", async function(e){
     return;
   }
 
-  const c = state.chart, i = state.input;
+  let c = state.chart, i = state.input;
+  if (!c || !i) {
+    // 무료 사주를 보지 않고 바로 신청한 경우 — 시트 안에서 받은 사주 정보로 계산
+    const sName = sheetNicknameEl.value.trim();
+    const sGender = sheetGenderEl.value;
+    const sDate = sheetBirthDateEl.value;
+    const sHourVal = parseInt(sheetBirthHourEl.value, 10);
+    let smsg = "";
+    if (!sDate) smsg = "사주 정보 — 생년월일을 입력해 주세요.";
+    else if (!isValidDateStr(sDate)) smsg = "사주 정보 — 생년월일을 다시 확인해 주세요.";
+    else if (sDate > localTodayStr()) smsg = "사주 정보 — 오늘 이전 날짜로 입력해 주세요.";
+    else if (!sGender) smsg = "사주 정보 — 성별을 선택해 주세요.";
+    if (smsg) {
+      applyErr.textContent = smsg;
+      applyErr.hidden = false;
+      applyErr.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    i = {
+      nickname: sName || "손님",
+      gender: sGender,
+      dateStr: sDate,
+      hourIdx: (isNaN(sHourVal) || sHourVal < 0) ? null : sHourVal
+    };
+    c = computeFromInput(i);
+    state.input = i;
+    state.chart = c;
+    // 메인 폼에도 같은 값을 담아 두어 ‘다른 생년월일로 보기’에서 이어 쓸 수 있게
+    nicknameEl.value = sName;
+    setGender(sGender);
+    birthDateEl.value = sDate;
+    hourEl.value = i.hourIdx == null ? "-1" : String(i.hourIdx);
+  }
   const payload = {
     number: makeAppNo(),
     submittedAt: new Date().toISOString(),
@@ -2396,6 +2641,7 @@ applyForm.addEventListener("submit", async function(e){
 buildCosmos();
 buildHourOptions();
 birthDateEl.max = localTodayStr();
+sheetBirthDateEl.max = localTodayStr();
 fillPricing();
 fillPaymentInfo();
 setSteps("input");
