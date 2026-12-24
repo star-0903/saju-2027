@@ -625,6 +625,34 @@ button,input,select,textarea{font-family:inherit}
 .review-open svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .review-note{margin:12px 2px 0;font-size:11px;color:#8A7C63;line-height:1.55;word-break:keep-all}
 
+/* ── 완간본 실제 샘플 3장 갤러리 ── */
+.samples-gallery{margin-top:14px}
+.samples-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 8px}
+.samples-head-title{font-size:12.5px;font-weight:700;color:#4C4232;line-height:1.4}
+.samples-head-hint{font-size:10.5px;font-weight:600;color:#8A7C63;line-height:1.4;white-space:nowrap}
+.samples-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.sample-thumb{
+  display:block;width:100%;padding:0;margin:0;text-align:left;
+  border-radius:12px;border:1px solid #DCC9A2;background:#FFFDF7;color:var(--paper-ink);
+  font-family:inherit;cursor:pointer;outline:none;overflow:hidden;
+  transition:transform .12s ease, border-color .15s, box-shadow .15s;
+}
+.sample-thumb:active{transform:scale(.975)}
+.sample-thumb:hover{border-color:#B79A63}
+.sample-thumb:focus-visible{box-shadow:0 0 0 3px rgba(168,130,63,.35);border-color:#A8823F}
+.sample-thumb-img{position:relative;display:block;aspect-ratio:990/1400;background:#0E1626;overflow:hidden}
+.sample-thumb-img img{display:block;width:100%;height:100%;object-fit:cover}
+.sample-thumb-zoom{
+  position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(14,20,38,.78);border:1px solid rgba(212,175,106,.75);
+  color:#F0D28F;box-shadow:0 3px 8px rgba(0,0,0,.35);
+}
+.sample-thumb-zoom svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sample-thumb-body{display:block;padding:7px 8px 8px;border-top:1px solid #E6D8BC;background:#FFFDF7}
+.sample-thumb-name{display:block;font-family:var(--serif);font-size:12.5px;font-weight:700;color:#2A2218;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+.sample-thumb-desc{display:block;margin-top:3px;font-size:10px;font-weight:500;line-height:1.4;color:#8A7C63;word-break:keep-all}
+.samples-note{margin:8px 2px 0;font-size:11px;color:#8A7C63;line-height:1.55;word-break:keep-all}
+
 /* ── 후기 캡처 확대 모달 ── */
 .shot-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;visibility:hidden;transition:opacity .22s, visibility .22s}
 .shot-modal.open{opacity:1;visibility:visible}
@@ -842,9 +870,51 @@ button,input,select,textarea{font-family:inherit}
     <section class="sample-block" aria-labelledby="sampleTitle">
       <h3 id="sampleTitle" class="teaser-title">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-        실제 리포트 1페이지 미리보기 (100쪽 완간본)
+        실제 리포트 미리보기 (100쪽 완간본)
       </h3>
-      <p class="teaser-sub">신청하시면 받게 되는 100쪽 완간본 PDF가 어떤 모습인지, 첫 페이지를 예시로 보여 드려요.</p>
+      <p class="teaser-sub">신청하시면 받게 되는 100쪽 완간본 PDF의 실제 샘플 3장과 1페이지 본문 예시예요. 이미지를 누르면 크게 볼 수 있어요.</p>
+
+      <!-- 완간본 실제 샘플 3장 갤러리 -->
+      <div class="samples-gallery" aria-label="100쪽 완간본 실제 샘플 3장">
+        <div class="samples-head">
+          <span class="samples-head-title">완간본 실제 샘플 3장</span>
+          <span class="samples-head-hint">탭하면 크게 볼 수 있어요</span>
+        </div>
+        <div class="samples-grid">
+          <button type="button" class="sample-thumb" data-shot-open="sample1" aria-label="표지 — 크게 보기">
+            <span class="sample-thumb-img">
+              <img src="samples/sample-01-cover.jpg" alt="별헤는 밤 정밀 사주 분석서 표지 — 딥 틸 바탕에 별헤는 밤 낙관과 제목" loading="lazy" decoding="async" width="990" height="1400">
+              <span class="sample-thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+            </span>
+            <span class="sample-thumb-body">
+              <span class="sample-thumb-name">표지</span>
+              <span class="sample-thumb-desc">딥 틸 · 별헤는 밤 낙관</span>
+            </span>
+          </button>
+          <button type="button" class="sample-thumb" data-shot-open="sample2" aria-label="목차 · 원국 요약 — 크게 보기">
+            <span class="sample-thumb-img">
+              <img src="samples/sample-02-toc.jpg" alt="목차 · 원국 요약 페이지 — 사주 원국 네 기둥과 오행 분포, 1부~10부 100쪽 목차 (생년월일시 가림 처리)" loading="lazy" decoding="async" width="990" height="1400">
+              <span class="sample-thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+            </span>
+            <span class="sample-thumb-body">
+              <span class="sample-thumb-name">목차 · 원국 요약</span>
+              <span class="sample-thumb-desc">1~10부 100쪽 구성</span>
+            </span>
+          </button>
+          <button type="button" class="sample-thumb" data-shot-open="sample3" aria-label="99쪽 스페셜 — 크게 보기">
+            <span class="sample-thumb-img">
+              <img src="samples/sample-03-future.jpg" alt="99쪽 스페셜 — 2033년 어느 화요일, 그날의 하루 일과와 미래 하루 스토리" loading="lazy" decoding="async" width="990" height="1400">
+              <span class="sample-thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+            </span>
+            <span class="sample-thumb-body">
+              <span class="sample-thumb-name">99쪽 스페셜</span>
+              <span class="sample-thumb-desc">그날의 나 · 미래 하루</span>
+            </span>
+          </button>
+        </div>
+        <p class="samples-note">※ 실제 완간본에서 뽑은 샘플이며, 생년월일시는 가림 처리했습니다.</p>
+      </div>
+
       <article class="paper sample-card">
         <div class="sample-head">
           <div>
@@ -1129,7 +1199,7 @@ button,input,select,textarea{font-family:inherit}
     <div class="shot-head">
       <div>
         <h2 class="shot-title" id="shotTitle">카톡 후기</h2>
-        <p class="shot-sub">개인정보 보호를 위해 이름과 프로필은 가렸습니다.</p>
+        <p class="shot-sub" id="shotSub">개인정보 보호를 위해 이름과 프로필은 가렸습니다.</p>
       </div>
       <button type="button" class="shot-close" id="shotClose" aria-label="닫기">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -2075,6 +2145,8 @@ document.addEventListener("click", function(e){
   if (t.closest("[data-shot-close]")) { closeShot(); return; }
   const reviewCard = t.closest("[data-review-open]");
   if (reviewCard) { openShot(reviewCard.getAttribute("data-review-open")); return; }
+  const sampleBtn = t.closest("[data-shot-open]");
+  if (sampleBtn) { openShot(sampleBtn.getAttribute("data-shot-open")); return; }
   if (t.closest("[data-open-sheet]") || t.closest("#ctaBtn") || t.closest("#stickyBtn")) {
     openSheet();
   }
@@ -2126,22 +2198,57 @@ const REVIEW_SHOTS = {
     alt: "병오일주 님의 카카오톡 후기 캡처 — 이름과 프로필을 가린 이미지"
   }
 };
+const SAMPLE_SHOTS = {
+  "sample1": {
+    title: "정밀 사주 분석서 · 표지",
+    sub: "딥 틸 바탕 · 별헤는 밤 낙관",
+    src: "samples/sample-01-cover.jpg",
+    w: 990, h: 1400,
+    alt: "별헤는 밤 정밀 사주 분석서 표지 — 딥 틸 바탕에 별헤는 밤 낙관과 제목",
+    capHtml: "<strong>표지</strong> — 딥 틸 바탕에 별헤는 밤 낙관 · 1부~10부 100쪽 완간본"
+  },
+  "sample2": {
+    title: "목차 · 원국 요약",
+    sub: "1~10부 100쪽 구성 · 생년월일시는 가림 처리",
+    src: "samples/sample-02-toc.jpg",
+    w: 990, h: 1400,
+    alt: "목차 · 원국 요약 페이지 — 사주 원국 네 기둥과 오행 분포, 1부~10부 100쪽 목차 (생년월일시 가림 처리)",
+    capHtml: "<strong>목차 · 원국 요약</strong> — 1~10부 100쪽 구성과 사주 원국 요약 (생년월일시 가림 처리)"
+  },
+  "sample3": {
+    title: "99쪽 스페셜 · 그날의 나",
+    sub: "황금기 대운의 미래 하루 스토리",
+    src: "samples/sample-03-future.jpg",
+    w: 990, h: 1400,
+    alt: "99쪽 스페셜 — 2033년 어느 화요일, 그날의 하루 일과와 미래 하루 스토리",
+    capHtml: "<strong>99쪽 스페셜</strong> — 황금기 대운 ‘그날의 나’ 미래 하루 스토리"
+  }
+};
+const REVIEW_SUB = "개인정보 보호를 위해 이름과 프로필은 가렸습니다.";
 const shotModal = $("shotModal");
 const shotImg = $("shotImg");
 const shotScroll = $("shotScroll");
 const shotTitle = $("shotTitle");
+const shotSub = $("shotSub");
 const shotCap = $("shotCap");
 let shotLastFocus = null;
 
 function openShot(key){
-  const r = REVIEW_SHOTS[key];
+  const r = REVIEW_SHOTS[key] || SAMPLE_SHOTS[key];
   if (!r) return;
   shotImg.src = r.src;
   shotImg.alt = r.alt;
   shotImg.width = r.w;
   shotImg.height = r.h;
-  shotTitle.textContent = r.who + " · 카톡 후기";
-  shotCap.innerHTML = "<strong>" + esc(r.who) + "</strong> — “" + esc(r.quote) + "”";
+  if (r.capHtml) {
+    shotTitle.textContent = r.title;
+    shotSub.textContent = r.sub;
+    shotCap.innerHTML = r.capHtml;
+  } else {
+    shotTitle.textContent = r.who + " · 카톡 후기";
+    shotSub.textContent = REVIEW_SUB;
+    shotCap.innerHTML = "<strong>" + esc(r.who) + "</strong> — “" + esc(r.quote) + "”";
+  }
   shotLastFocus = document.activeElement;
   shotScroll.scrollTop = 0;
   shotModal.classList.add("open");
