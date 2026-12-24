@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1020">
 <meta name="color-scheme" content="dark">
-<title>2027 정미년 신년운세</title>
+<title>2027 정미년 신년운세 · 별헤는 밤</title>
+<meta name="description" content="별헤는 밤 — 내 사주로 보는 2027 정미년 신년운세. 1부~10부 100쪽 완간본 정밀 사주 분석서 PDF.">
 <style>
 /* ────────────────────────────────────────────────────────────────
    이 페이지가 무엇일 수 있나
@@ -74,13 +75,18 @@ button,input,select,textarea{font-family:inherit}
 
 .hero{text-align:center;padding:24px 0 14px}
 .seal{
-  width:66px;height:66px;margin:0 auto 14px;border-radius:50%;
-  display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%, #2A3558, #10172B 72%);
-  border:1.5px solid rgba(212,175,106,.75);
-  box-shadow:0 0 0 5px rgba(212,175,106,.08), 0 10px 26px rgba(0,0,0,.45);
+  width:58px;height:58px;margin:0 auto 10px;border-radius:9px;padding:5px;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;place-items:center;
+  background:linear-gradient(145deg,#C0392B 0%,#9E2A20 100%);
+  border:2px solid rgba(255,238,210,.9);
+  box-shadow:0 0 0 4px rgba(192,57,43,.22), 0 10px 22px rgba(0,0,0,.45);
+  transform:rotate(-3deg);
 }
-.seal span{font-family:var(--serif);font-size:29px;font-weight:700;color:var(--gold-light);line-height:1}
+.seal span{font-family:var(--serif);font-size:15px;font-weight:700;color:#FFF6E6;line-height:1;letter-spacing:-.02em}
+.hero-brand{
+  margin:0 0 2px;font-family:var(--serif);font-size:13px;font-weight:600;
+  color:var(--gold-light);letter-spacing:.28em;text-indent:.28em;
+}
 .hero h1{
   font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.01em;
   margin:0 0 5px;color:#F7EFDD;line-height:1.3;
@@ -198,6 +204,7 @@ button,input,select,textarea{font-family:inherit}
   border:1px solid #E3B4AC;
 }
 .paper-note{margin:12px 0 0;font-size:12px;color:#8A7C63;text-align:center;line-height:1.55}
+.field-hint{margin:6px 0 0;font-size:12px;color:#7C6E55;line-height:1.5;word-break:keep-all}
 
 /* ── 결과 ── */
 .result-head{margin:26px 4px 14px}
@@ -317,7 +324,7 @@ button,input,select,textarea{font-family:inherit}
 .teaser-title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
 .teaser-ico{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center}
 .teaser-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ti-money{color:#EBCB85}.ti-love{color:#EDA3A9}.ti-work{color:#9CC4EE}
+.ti-money{color:#EBCB85}.ti-love{color:#EDA3A9}.ti-work{color:#9CC4EE}.ti-gold{color:#F0D28F}
 .teaser-top h4{font-family:var(--serif);font-size:16.5px;margin:0;color:#F4EAD2;font-weight:700;letter-spacing:-.01em;line-height:1.4;word-break:keep-all}
 .lock-pill{
   display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 7px;border-radius:99px;
@@ -703,7 +710,8 @@ button,input,select,textarea{font-family:inherit}
 
 <main class="wrap">
   <header class="hero">
-    <div class="seal" aria-hidden="true"><span>命</span></div>
+    <div class="seal" role="img" aria-label="별헤는 밤 낙관"><span>별</span><span>헤</span><span>는</span><span>밤</span></div>
+    <p class="hero-brand">별헤는 밤</p>
     <h1>2027 정미년 신년운세</h1>
     <p class="hero-sub">내 사주로 보는 새해 재물운 · 연애운 · 총운</p>
   </header>
@@ -719,7 +727,7 @@ button,input,select,textarea{font-family:inherit}
     </div>
     <div class="step" data-step="3" data-state="">
       <span class="step-dot" aria-hidden="true">3</span>
-      <span>심층 리포트</span>
+      <span>정밀 리포트</span>
     </div>
   </nav>
 
@@ -817,16 +825,16 @@ button,input,select,textarea{font-family:inherit}
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
         <span id="shareBtnText">결과 요약 복사해서 친구·연인에게 보내기</span>
       </button>
-      <p class="ny-teaser-note">월별 흐름과 자세한 풀이는 아래 심층 리포트에서 이어집니다.</p>
+      <p class="ny-teaser-note">월별 흐름과 자세한 풀이는 아래 정밀 사주 리포트에서 이어집니다.</p>
     </div>
 
     <!-- 잠금 티저 -->
     <section class="teaser-block" aria-labelledby="teaserTitle">
       <h3 id="teaserTitle" class="teaser-title">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        2027 심층 리포트 미리보기
+        100쪽 정밀 사주 리포트 미리보기
       </h3>
-      <p class="teaser-sub">새해 재물운 · 연애운 · 직업운, 한 해의 흐름을 월별로 짚어 드려요.</p>
+      <p class="teaser-sub">새해 재물운 · 연애운 · 직업운, 한 해의 흐름을 월별로 짚어 드려요. 1부~10부 100쪽 완간본 PDF예요.</p>
       <div id="teaserList" class="teaser-list"></div>
     </section>
 
@@ -834,14 +842,14 @@ button,input,select,textarea{font-family:inherit}
     <section class="sample-block" aria-labelledby="sampleTitle">
       <h3 id="sampleTitle" class="teaser-title">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
-        실제 리포트 1페이지 미리보기
+        실제 리포트 1페이지 미리보기 (100쪽 완간본)
       </h3>
-      <p class="teaser-sub">신청하시면 받게 되는 리포트가 어떤 모습인지, 첫 페이지를 예시로 보여 드려요.</p>
+      <p class="teaser-sub">신청하시면 받게 되는 100쪽 완간본 PDF가 어떤 모습인지, 첫 페이지를 예시로 보여 드려요.</p>
       <article class="paper sample-card">
         <div class="sample-head">
           <div>
             <div class="sample-kicker-row">
-              <span class="sample-kicker">2027 정미년 심층 신년 리포트 · 1페이지</span>
+              <span class="sample-kicker">별헤는 밤 · 2027 정미년 정밀 사주 분석서 · 1페이지</span>
               <span class="sample-chip">예시</span>
             </div>
             <h4 class="sample-title">재물운 — 한 해의 돈 흐름</h4>
@@ -880,7 +888,7 @@ button,input,select,textarea{font-family:inherit}
           <p class="sample-q"><span>Q</span>2027년에 이직해도 될까요?<em>(예시 질문)</em></p>
           <p class="sample-a"><span>A</span>3~4월과 9월 이후가 이동에 유리해요. 7월 계약·이동은 한 번 더 확인하세요.</p>
         </div>
-        <p class="sample-foot">※ 위 내용은 '갑목 일간' 기준 예시이며, 실제 리포트는 신청하신 생년월일시로 새로 작성됩니다.</p>
+        <p class="sample-foot">※ 위 내용은 '갑목 일간' 기준 예시이며, 실제 100쪽 완간본 리포트는 신청하신 생년월일시로 새로 작성됩니다.</p>
       </article>
     </section>
 
@@ -942,11 +950,14 @@ button,input,select,textarea{font-family:inherit}
 
     <!-- 가격 · CTA -->
     <div class="paper cta-card">
-      <h3 class="cta-title">2027 정미년 심층 신년 리포트</h3>
+      <h3 class="cta-title">2027 정미년 정밀 사주 분석서</h3>
+      <p class="paper-lead">별헤는 밤이 사주 원국부터 2027년 월별 흐름, 황금기 대운까지 <strong>1부~10부 · 100쪽 완간본 PDF</strong>로 정리해 이메일로 보내 드려요.</p>
       <ul class="cta-list">
+        <li><strong>1부~10부 · 100쪽 완간본 PDF</strong> (이메일 발송)</li>
         <li>2027 새해 재물운 · 월별 금전 흐름</li>
         <li>연애운 · 귀인운 · 인연 시기</li>
         <li>직업·사업운 · 피해야 할 달, 치고 나갈 달</li>
+        <li><strong>★ 스페셜 챕터</strong> · 황금기 대운 ‘그날의 나’ 미래 하루 스토리</li>
         <li>신청 시 <strong>궁금한 점 1가지 맞춤 답변</strong> 포함</li>
       </ul>
 
@@ -956,28 +967,28 @@ button,input,select,textarea{font-family:inherit}
           <div class="deliver-text"><strong>입금 확인 후 24시간 이내 발송</strong><span>늦어지면 먼저 연락드려요</span></div>
         </div>
         <div class="deliver-row">
-          <span class="deliver-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg></span>
-          <div class="deliver-text"><strong>모바일 읽기 최적화 리포트</strong><span>약 10페이지 분량</span></div>
+          <span class="deliver-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
+          <div class="deliver-text"><strong>1부~10부 · 100쪽 완간본 PDF</strong><span>이메일로 발송해 드려요</span></div>
         </div>
         <div class="deliver-row">
           <span class="deliver-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
-          <div class="deliver-text"><strong>입력하신 카톡/이메일로 발송</strong><span>연락처는 리포트 발송에만 사용해요</span></div>
+          <div class="deliver-text"><strong>입력하신 이메일로 PDF 발송</strong><span>연락처는 리포트 발송에만 사용해요</span></div>
         </div>
       </div>
 
       <div class="cta-price-block">
         <div class="eb-head" data-eb-only>
-          <span class="eb-badge">🔥 <span data-eb="title">12월 31일까지 얼리버드 반값 이벤트</span></span>
+          <span class="eb-badge">🔥 <span data-eb="title">2027년 1월 31일까지 얼리버드 반값 4,950원</span></span>
         </div>
         <div class="cta-price">
-          <span>심층 리포트 <s class="price-orig" id="priceOrig" data-eb-only>9,900원</s></span>
+          <span>정밀 사주 분석서 <s class="price-orig" id="priceOrig" data-eb-only>9,900원</s></span>
           <strong id="priceCta">4,950원</strong>
         </div>
-        <p class="eb-note" data-eb-only><span data-eb="rate">50% 할인</span> · <span data-eb="note">2027년 1월 1일부터 정가 9,900원으로 전환</span></p>
+        <p class="eb-note" data-eb-only><span data-eb="rate">50% 할인</span> · <span data-eb="note">2027년 2월 1일부터 정가 9,900원으로 전환</span></p>
       </div>
 
-      <button type="button" class="btn btn-gold" id="ctaBtn">심층 사주 리포트 신청하기 (4,950원)</button>
-      <p class="cta-note">입금 확인 후 24시간 이내, 입력하신 카톡/이메일로 보내 드립니다.</p>
+      <button type="button" class="btn btn-gold" id="ctaBtn">정밀 사주 리포트 신청하기 (4,950원)</button>
+      <p class="cta-note">입금 확인 후 24시간 이내, 입력하신 이메일로 100쪽 완간본 PDF를 보내 드립니다.</p>
 
       <div class="trust-box">
         <p><span class="tico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><strong>개인정보(생년월일시)</strong>는 리포트 작성 외 용도로 쓰지 않습니다.</span></p>
@@ -996,7 +1007,8 @@ button,input,select,textarea{font-family:inherit}
       · 절기 경계일은 출생 시각을 지시의 중간 시각으로 근사했습니다.<br>
       · 자시(23:00~00:59)는 다음 날 일주로 계산합니다(조자시설).<br>
       · 오행은 천간·지지 8글자(시간 모름 시 6글자) 기준으로 지장간은 제외했습니다.<br>
-      · 신년 총운은 일간(나)과 2027 정미년 간지의 십성 관계를 바탕으로 요약한 무료 풀이입니다.
+      · 신년 총운은 일간(나)과 2027 정미년 간지의 십성 관계를 바탕으로 요약한 무료 풀이입니다.<br>
+      · © 2026 별헤는 밤
     </p>
   </section>
 </main>
@@ -1006,12 +1018,12 @@ button,input,select,textarea{font-family:inherit}
 
 <!-- 하단 고정 CTA -->
 <div class="sticky-cta" id="stickyCta" hidden>
-  <button type="button" class="btn btn-gold" id="stickyBtn">심층 사주 리포트 신청하기 (4,950원)</button>
+  <button type="button" class="btn btn-gold" id="stickyBtn">정밀 사주 리포트 신청하기 (4,950원)</button>
 </div>
 
 <!-- 신청 바텀시트 -->
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="2027 심층 신년 리포트 신청" aria-hidden="true">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="별헤는 밤 2027 정밀 사주 분석서 신청" aria-hidden="true">
   <div class="sheet-inner" id="sheetInner">
     <div class="sheet-handle" aria-hidden="true"></div>
     <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">
@@ -1020,18 +1032,18 @@ button,input,select,textarea{font-family:inherit}
 
     <!-- 신청 폼 -->
     <div id="sheetFormView">
-      <h2 id="sheetTitle" class="sheet-title">2027 심층 신년 리포트 신청</h2>
+      <h2 id="sheetTitle" class="sheet-title">2027 정밀 사주 분석서 신청</h2>
       <p class="sheet-sub" id="sheetSub"></p>
       <div class="sheet-promise" aria-label="가격과 발송 안내">
         <div class="sp-line sp-eb" data-eb-only>
-          <span class="sp-chip">🔥 <span data-eb="title">12월 31일까지 얼리버드 반값 이벤트</span></span>
+          <span class="sp-chip">🔥 <span data-eb="title">2027년 1월 31일까지 얼리버드 반값 4,950원</span></span>
         </div>
         <div class="sp-line sp-eb" data-eb-only>
           <span>정가 <s data-eb="orig">9,900원</s> → <strong data-price="current">4,950원</strong> <span class="sp-rate" data-eb="rate">50% 할인</span></span>
         </div>
         <div class="sp-line">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span><strong>입금 확인 후 24시간 이내</strong> · 모바일 읽기 최적화 <strong>약 10페이지</strong> · 입력하신 <strong>카톡/이메일</strong>로 발송</span>
+          <span><strong>입금 확인 후 24시간 이내</strong> · 1부~10부 <strong>100쪽 완간본 PDF</strong> · 입력하신 <strong>이메일</strong>로 발송</span>
         </div>
       </div>
       <div class="sheet-summary" id="sheetSummary"></div>
@@ -1040,7 +1052,7 @@ button,input,select,textarea{font-family:inherit}
         <h3>입금 안내</h3>
         <ol class="pay-steps">
           <li>아래 계좌로 <strong data-pay="amount">4,950원</strong>을 입금해 주세요.</li>
-          <li>입금자명과 받으실 연락처를 적어 신청서를 보내 주세요.</li>
+          <li>입금자명과 받으실 이메일 주소를 적어 신청서를 보내 주세요.</li>
         </ol>
         <div class="account-box">
           <div class="account-info">
@@ -1063,8 +1075,9 @@ button,input,select,textarea{font-family:inherit}
           <input id="payerName" type="text" maxlength="30" autocomplete="name" placeholder="입금하실 때의 이름">
         </div>
         <div class="field">
-          <label for="contact">리포트 받을 연락처 <span class="req">*</span></label>
-          <input id="contact" type="text" maxlength="60" placeholder="카톡 ID 또는 이메일">
+          <label for="contact">리포트 받을 이메일 주소 <span class="req">*</span></label>
+          <input id="contact" type="text" maxlength="60" inputmode="email" autocomplete="email" placeholder="이메일 주소 (예: starlight@email.com)">
+          <p class="field-hint">100쪽 완간본 PDF를 이메일로 보내 드려요. 이메일 주소를 꼭 적어 주세요. 카톡 ID를 함께 적어 주셔도 좋아요.</p>
         </div>
         <div class="field">
           <label for="question">궁금한 점 1가지 <span class="opt">선택</span></label>
@@ -1103,7 +1116,7 @@ button,input,select,textarea{font-family:inherit}
         </div>
         <p class="pay-status" data-pay="status" hidden></p>
       </div>
-      <p class="done-note">입금이 확인되는 대로 <strong id="doneContact"></strong>으로<br>24시간 이내에 2027 정미년 심층 신년 리포트를 보내 드립니다.</p>
+      <p class="done-note">입금이 확인되는 대로 <strong id="doneContact"></strong>으로<br>24시간 이내에 2027 정미년 정밀 사주 분석서(100쪽 PDF)를 보내 드립니다.</p>
       <button type="button" class="btn btn-ghost" id="doneClose">닫기</button>
     </div>
   </div>
@@ -1140,19 +1153,19 @@ button,input,select,textarea{font-family:inherit}
 /* ═══════════════════════════════════════════════════════════════
    운영 설정 — 배포 전에 이 부분만 바꾸면 됩니다.
    ═══════════════════════════════════════════════════════════════ */
-const REPORT_PRICE = 4950;    // 심층 리포트 판매가(원) — 12월 31일까지 얼리버드 반값 가격
-const ORIGINAL_PRICE = 9900;  // 정가(원) — 취소선 표시 및 2027년 1월 1일 이후 전환가. REPORT_PRICE와 같아지면 할인 표시가 숨겨집니다.
+const REPORT_PRICE = 4950;    // 정밀 사주 분석서 판매가(원) — 2027년 1월 31일까지 얼리버드 반값 가격
+const ORIGINAL_PRICE = 9900;  // 정가(원) — 취소선 표시 및 2027년 2월 1일 이후 전환가. REPORT_PRICE와 같아지면 할인 표시가 숨겨집니다.
 // 지연님이 확정한 얼리버드 이벤트 문구 — 문구·기한을 바꾸려면 여기만 고치면 됩니다.
 const EARLY_BIRD = {
-  title: "12월 31일까지 얼리버드 반값 이벤트",
-  note: "2027년 1월 1일부터 정가 {price}으로 전환"
+  title: "2027년 1월 31일까지 얼리버드 반값 4,950원",
+  note: "2027년 2월 1일부터 정가 {price}으로 전환"
 };
 // 리포트 발송 안내 문구(참고용 — 화면 문구와 함께 바꿔 주세요)
 const DELIVERY = {
   turnaround: "입금 확인 후 24시간 이내",
-  format: "모바일 읽기 최적화 리포트",
-  volume: "약 10페이지 분량",
-  channel: "입력하신 카톡/이메일로 발송"
+  format: "1부~10부 · 100쪽 완간본 PDF",
+  volume: "이메일로 발송",
+  channel: "입력하신 이메일로 발송"
 };
 // 결과 요약을 공유할 때 붙는 주소
 const SHARE_URL = "https://star-0903.github.io/saju-2027/";
@@ -1175,7 +1188,7 @@ const FORM_ENTRIES = {
   question: "entry.1986006306",   // 5. 궁금한 점
   amount: "entry.1997592938"      // 6. 신청 금액
 };
-const LIVE_NOTE = "신청서를 보내시면 " + DELIVERY.turnaround + "에 적어주신 연락처로 리포트를 보내드립니다.";
+const LIVE_NOTE = "신청서를 보내시면 " + DELIVERY.turnaround + "에 적어주신 이메일로 100쪽 완간본 PDF를 보내드립니다.";
 const DEMO_NOTE = "시범 운영 중인 화면이에요. 정식 오픈 전에는 접수된 신청서가 자동으로 전달되지 않을 수 있습니다.";
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1520,11 +1533,12 @@ const MASTERS = [
   }
 ];
 
-/* 2027 심층 리포트 잠금 티저 3종 */
+/* 2027 정밀 사주 분석서 잠금 티저 4종 */
 const TEASER_ICONS = [
   '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg>',
   '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.2-4.5-9.3-8.8A5.3 5.3 0 0 1 12 6.3a5.3 5.3 0 0 1 9.3 5.4C19.2 16 12 20.5 12 20.5z"/></svg>',
-  '<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7.5-7.5"/><path d="M14.5 7.5h6v6"/></svg>'
+  '<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7.5-7.5"/><path d="M14.5 7.5h6v6"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6L12 16.8 6.6 19.6l1.2-6L3.3 9.4l6.1-.8z"/></svg>'
 ];
 
 function buildTeasers() {
@@ -1546,6 +1560,12 @@ function buildTeasers() {
       title:"직업·사업운 & 피해야 할 달 / 치고 나갈 달",
       lead:"밀어 붙일 달과 물러설 달을 알면 한 해가 달라집니다.",
       locked:"조직 안에서는 책임의 범위가 넓어지고, 독립이나 부업을 고민한다면 그 시기가 따로 있습니다. 승부를 걸기 좋은 달, 계약과 이동을 미뤄야 할 달, 결정을 서두르지 말아야 할 시기를 월별로 정리했습니다."
+    },
+    {
+      icon:"ti-gold",
+      title:"★ 스페셜 챕터 · 황금기 대운 ‘그날의 나’ 미래 하루 스토리",
+      lead:"내 사주가 가장 빛나는 시기, 그날의 나는 어떤 하루를 보내고 있을까요.",
+      locked:"황금기 대운에 들어선 ‘그날의 나’의 하루를 아침부터 저녁까지 시간대별로 그려 드립니다. 사주가 가진 씨앗이 다 자랐을 때의 한 장면을 미리 만나 보세요."
     }
   ];
 }
@@ -1761,11 +1781,11 @@ function renderResult(input, chart){
   $("nyLove").textContent = ny.love;
   $("nyWork").textContent = ny.work;
 
-  // 잠금 티저 3종
+  // 잠금 티저 4종
   const teasers = buildTeasers();
   $("teaserList").innerHTML = teasers.map(function(t, idx){
     return '<article class="teaser-card" role="button" tabindex="0" data-open-sheet="1" aria-label="' +
-        esc(t.title) + ' 잠금 — 심층 리포트 신청 안내 보기">' +
+        esc(t.title) + ' 잠금 — 정밀 사주 리포트 신청 안내 보기">' +
       '<div class="teaser-top">' +
         '<div class="teaser-title-wrap">' +
           '<span class="teaser-ico ' + t.icon + '" aria-hidden="true">' + TEASER_ICONS[idx] + '</span>' +
@@ -1857,7 +1877,7 @@ function fillPricing(){
   const rate = discountRate();
   const cur = priceText();
   const orig = formatWon(ORIGINAL_PRICE);
-  const label = "심층 사주 리포트 신청하기 (" + cur + ")";
+  const label = "정밀 사주 리포트 신청하기 (" + cur + ")";
   $("ctaBtn").textContent = label;
   $("stickyBtn").textContent = label;
   $("priceCta").textContent = cur;
@@ -1883,7 +1903,7 @@ function buildShareText(){
   const m = MASTERS[c.dayStem];
   const name = (i.nickname && i.nickname !== "손님") ? i.nickname + "님의 " : "";
   return [
-    "🔮 " + name + "2027 정미년 신년운세",
+    "🔮 " + name + "2027 정미년 신년운세 · 별헤는 밤",
     "일간 · " + m.title + " (" + m.epithet + ")",
     "키워드 · " + m.newYear.keyword,
     "재물운 · " + m.newYear.money,
@@ -2009,7 +2029,7 @@ async function handleCopyAccount(){
 }
 
 function fillSheetHeader(){
-  $("sheetSub").innerHTML = esc(state.input.nickname || "손님") + "님의 2027 정미년 신년 리포트 · <strong>" + esc(priceText()) + "</strong>";
+  $("sheetSub").innerHTML = esc(state.input.nickname || "손님") + "님의 2027 정미년 정밀 사주 분석서 · <strong>" + esc(priceText()) + "</strong>";
   const c = state.chart;
   let line = c.yearGanji + "년 " + c.monthGanji + "월 " + c.dayGanji + "일";
   if (c.hourGanji) line += " " + c.hourGanji + "시";
@@ -2177,7 +2197,7 @@ function renderDone(payload){
     ["사주 원국", ganji],
     ["일간", m.title + " (" + STEMS[c.dayStem].hj + ")"],
     ["입금자명", payload.payerName],
-    ["연락처", payload.contact]
+    ["이메일·연락처", payload.contact]
   ];
   if (payload.question) rows.push(["궁금한 점", payload.question]);
   rows.push(["결제 금액", priceText()]);
@@ -2200,9 +2220,9 @@ applyForm.addEventListener("submit", async function(e){
   const question = questionEl.value.trim();
   let msg = "";
   if (!payerName) msg = "입금자명을 입력해 주세요.";
-  else if (!contact) msg = "리포트를 받을 연락처를 입력해 주세요.";
+  else if (!contact) msg = "리포트를 받을 이메일 주소를 입력해 주세요.";
   else if (contact.indexOf("@") !== -1 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact)) msg = "이메일 주소 형식을 확인해 주세요.";
-  else if (contact.indexOf("@") === -1 && contact.length < 3) msg = "카톡 ID 또는 이메일을 정확히 입력해 주세요.";
+  else if (contact.indexOf("@") === -1 && contact.length < 3) msg = "이메일 주소를 정확히 입력해 주세요. (카톡 ID만 적으실 땐 3자 이상)";
   if (msg) {
     applyErr.textContent = msg;
     applyErr.hidden = false;
