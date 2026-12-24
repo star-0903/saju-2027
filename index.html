@@ -1943,7 +1943,7 @@ function getGender(){
 function renderResult(input, chart){
   resetShareBtn();
   const name = input.nickname || "손님";
-  $("resultName").textContent = name + "님의 2027 신년 사주";
+  $("resultName").textContent = (name === "손님" ? "손님" : name + "님") + "의 2027 신년 사주";
   const hourText = chart.hourKnown ? HOURS[chart.hourIdx].short : "시간 모름";
   $("resultMeta").textContent =
     "양력 " + fmtDate(input.dateStr) + " · " + hourText + " · " + input.gender + " · " + chart.zodiac + "띠";
