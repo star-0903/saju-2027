@@ -60,7 +60,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   background-size:360px 360px;
 }
 
-.app{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 0 172px}
+.app{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 0 28px}
+.app.cta-on{padding-bottom:172px}
 
 /* ── 상단바 ── */
 .topbar{
@@ -81,19 +82,14 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .wrap{padding:0 16px}
 
 /* ── 히어로 ── */
-.hero{padding:34px 20px 8px;text-align:center}
-.hero-eyebrow{font-size:11px;letter-spacing:.26em;color:#ff6b81;margin:0 0 12px;font-weight:700}
+.hero{padding:14px 20px 4px;text-align:center}
+.hero-eyebrow{font-size:10.5px;letter-spacing:.24em;color:#ff6b81;margin:0 0 5px;font-weight:700}
 .hero h1{
-  font-family:var(--serif);font-size:38px;line-height:1.22;margin:0 0 14px;font-weight:700;
+  font-family:var(--serif);font-size:27px;line-height:1.25;margin:0 0 5px;font-weight:700;
   letter-spacing:-.01em;color:#fff8f5;
 }
 .hero h1 span{background:linear-gradient(100deg,#ff5a73,#ff2e4c 45%,#ff8a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{font-size:14.5px;color:#b7a6ae;margin:0 0 18px;line-height:1.7}
-.hero-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.hero-chips span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,46,76,.34);color:#ffb3c0;background:rgba(255,46,76,.07)}
-.hero-cue{font-size:12px;color:#8d7f87;letter-spacing:.08em;margin:0}
-.hero-cue span{display:inline-block;animation:bob 1.6s ease-in-out infinite;color:#ff2e4c;font-weight:700}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hero-sub{font-size:13px;color:#b7a6ae;margin:0;line-height:1.5}
 
 /* ── 웹툰 컷 ── */
 .webtoon{padding:14px 0 6px}
@@ -123,6 +119,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .kicker{font-size:11px;letter-spacing:.26em;font-weight:700;color:#ff5a73;margin:0 0 8px}
 .sec-head h2{font-family:var(--serif);font-size:25px;line-height:1.35;margin:0 0 8px;font-weight:700;color:#fff6f3}
 .sec-head .desc{font-size:13.5px;color:#a5919a;margin:0}
+#formSec .sec-head{padding:10px 6px 8px}
+#formSec .sec-head h2{font-size:22px;margin-bottom:0}
 
 /* ── 샘플 후기 ── */
 .sample-badge{
@@ -151,12 +149,12 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 /* ── 입력 폼 ── */
 .form-card{
   background:linear-gradient(170deg,#191017 0%,#100a0f 100%);
-  border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px 18px 22px;
+  border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:16px 18px 18px;
   box-shadow:0 20px 44px rgba(0,0,0,.4);
 }
-.form-privacy{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.form-privacy{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .form-privacy span{font-size:11.5px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:#cbb9c0;background:rgba(255,255,255,.03)}
-.field{margin-bottom:14px}
+.field{margin-bottom:12px}
 .field label{display:block;font-size:12.5px;font-weight:600;color:#c9b6be;margin:0 0 7px;letter-spacing:.02em}
 .field label em{font-style:normal;color:#8a7680;font-weight:500}
 .field input[type="text"],.field input[type="number"]{
@@ -380,11 +378,11 @@ footer{text-align:center;padding:30px 16px 8px;font-size:11.5px;color:#7c6b74;le
 footer .foot-brand{font-family:var(--serif);color:#b7a3ac;font-size:12.5px;letter-spacing:.12em;margin-bottom:2px}
 </style>
 </head>
-<body class="locked">
+<body>
 <div class="bgfx" aria-hidden="true"></div>
 
-<!-- ══════════ 첫 3초 팝업 ══════════ -->
-<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+<!-- ══════════ 첫 3초 팝업 (2027-01-01 무료 입력 우선 노출을 위해 비활성화 · hidden) ══════════ -->
+<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
   <div class="popup-card">
     <div class="popup-main">
       <span class="popup-badge">쉿! 경고</span>
@@ -417,70 +415,11 @@ footer .foot-brand{font-family:var(--serif);color:#b7a3ac;font-size:12.5px;lette
     <!-- ══════════ 히어로 ══════════ -->
     <section class="hero">
       <p class="hero-eyebrow">별 헤는 밤 · SECRET REPORT</p>
-      <h1>도화 · 홍염<br><span>매력 리포트</span></h1>
+      <h1>도화 · 홍염 <span>매력 리포트</span></h1>
       <p class="hero-sub">억지로 애쓰지 않아도 사람이 모이게 되는<br>당신 사주 속 진짜 매력의 좌표</p>
-      <div class="hero-chips"><span>도화살</span><span>홍염살</span><span>상관 · 식신</span></div>
-      <p class="hero-cue">스크롤해서 먼저 확인하기 <span aria-hidden="true">↓</span></p>
     </section>
 
-    <!-- ══════════ 웹툰 스크롤 ══════════ -->
-    <section class="webtoon" id="webtoon" aria-label="웹툰">
-      <article class="cut">
-        <img src="images/cut1_intro.png" width="864" height="1152" alt="어두운 밤 창가, 달빛과 붉은 무드등 아래 서 있는 여인의 옆모습" decoding="async">
-        <div class="cut-shade"></div>
-        <span class="cut-no">CUT 01</span>
-        <p class="cut-copy">왜 나는 억지로 애써도<br>늘 어긋날까?</p>
-      </article>
-      <article class="cut">
-        <img src="images/cut2_turning.png" width="864" height="1152" alt="도심 야경이 보이는 루프탑 와인바, 주변의 시선이 쏠리는 여인" loading="lazy" decoding="async">
-        <div class="cut-shade"></div>
-        <span class="cut-no">CUT 02</span>
-        <p class="cut-copy">당신의 사주엔 이미<br>남들 없는 <em>무기</em>가 숨어 있어요</p>
-      </article>
-      <article class="cut">
-        <img src="images/cut3_secret.png" width="864" height="1152" alt="붉은 매화 꽃잎이 흩날리는 밤, 거울 속 자신과 마주한 여인" loading="lazy" decoding="async">
-        <div class="cut-shade"></div>
-        <span class="cut-no">CUT 03</span>
-        <p class="cut-copy"><em>도화살 · 홍염살 · 상관</em><br>당신의 진짜 매력 좌표</p>
-      </article>
-    </section>
-
-    <p class="quote">“매력은 꾸미는 게 아니라,<br>켜는 거예요.”<small>별 헤는 밤 SECRET</small></p>
-
-    <!-- ══════════ 스토리형 샘플 후기 ══════════ -->
-    <section class="sec" id="reviews">
-      <div class="sec-head">
-        <p class="kicker">REAL STORIES</p>
-        <h2>먼저 겪은 사람들의 이야기</h2>
-        <p class="sample-badge">샘플 레이아웃 · 오픈 후 실제 후기로 교체 예정</p>
-      </div>
-
-      <article class="review-card">
-        <span class="review-tag">도파민 반응</span>
-        <span class="review-who">가명 · 30대 직장인 J</span>
-        <h3 class="review-title">“썸만 타도 손톱 뜯던 내가, 먼저 흥미를 끊는 쪽이 됐어”</h3>
-        <p class="review-body">답장이 늦으면 밤새 폰을 들여다보는 사람이었어요. 내 사주에 도화는 있는데 시지(時支)에 숨어 있다는 말을 듣고, 내가 밤에 유독 말투가 달라진다는 걸 처음 알았어요. 그 뒤로는 중요한 연락을 일부러 밤에 했어요. 같은 사람이 갑자기 내 속도를 못 따라오더라고요.</p>
-        <div class="review-foot"><span class="stars" aria-hidden="true">★★★★★</span><span>샘플 후기</span></div>
-      </article>
-
-      <article class="review-card">
-        <span class="review-tag">권태기 반전</span>
-        <span class="review-who">가명 · 40대 주부 M</span>
-        <h3 class="review-title">“결혼 8년 차, 남편이 나를 다시 ‘여자’로 봤다”</h3>
-        <p class="review-body">홍염살이라는 말, 처음엔 웃었어요. 그런데 ‘무심한 표정 + 살짝 쏘아보는 눈빛’이 내 무기라는 문장에서 멈췄어요. 애써 웃고 맞춰 주던 걸 멈추고, 원하는 것만 짧게 말하기 시작했어요. 일주일 만에 남편이 먼저 저녁 약속을 잡았어요.</p>
-        <div class="review-foot"><span class="stars" aria-hidden="true">★★★★★</span><span>샘플 후기</span></div>
-      </article>
-
-      <article class="review-card">
-        <span class="review-tag">썸 · 연애 주도권</span>
-        <span class="review-who">가명 · 20대 후반 S</span>
-        <h3 class="review-title">“확신을 주지 말라는 말, 그 문장이 이제 이해돼요”</h3>
-        <p class="review-body">상관이 강한 사람은 재고 따지지 않고 그냥 말하는 순간이 제일 섹시하다고 하더라고요. 저는 늘 표현을 줄이고 눈치만 봤거든요. 좋아한다고 한 번 말하되, 다음 날엔 먼저 연락하지 않았어요. 그 사람이 먼저 ‘나 언제 볼 수 있어?’라고 물었어요.</p>
-        <div class="review-foot"><span class="stars" aria-hidden="true">★★★★★</span><span>샘플 후기</span></div>
-      </article>
-    </section>
-
-    <!-- ══════════ 입력 폼 ══════════ -->
+    <!-- ══════════ 무료 사주 입력 폼 (첫 화면) ══════════ -->
     <section class="sec" id="formSec">
       <div class="sec-head">
         <p class="kicker">SECRET CHECK</p>
@@ -493,18 +432,20 @@ footer .foot-brand{font-family:var(--serif);color:#b7a3ac;font-size:12.5px;lette
             <label for="nickname">이름 <em>(가명/별명 OK · 안 써도 돼요)</em></label>
             <input type="text" id="nickname" name="nickname" placeholder="예: 달빛" maxlength="16" autocomplete="off">
           </div>
-          <div class="field">
-            <label id="genderLbl">성별</label>
-            <div class="seg" id="segGender" role="group" aria-labelledby="genderLbl">
-              <button type="button" data-val="여" class="on">여성</button>
-              <button type="button" data-val="남">남성</button>
+          <div class="row2">
+            <div class="field">
+              <label id="genderLbl">성별</label>
+              <div class="seg" id="segGender" role="group" aria-labelledby="genderLbl">
+                <button type="button" data-val="여" class="on">여성</button>
+                <button type="button" data-val="남">남성</button>
+              </div>
             </div>
-          </div>
-          <div class="field">
-            <label id="calLbl">달력</label>
-            <div class="seg" id="segCal" role="group" aria-labelledby="calLbl">
-              <button type="button" data-val="양력" class="on">양력</button>
-              <button type="button" data-val="음력">음력</button>
+            <div class="field">
+              <label id="calLbl">달력</label>
+              <div class="seg" id="segCal" role="group" aria-labelledby="calLbl">
+                <button type="button" data-val="양력" class="on">양력</button>
+                <button type="button" data-val="음력">음력</button>
+              </div>
             </div>
           </div>
           <div class="field">
@@ -574,6 +515,64 @@ footer .foot-brand{font-family:var(--serif);color:#b7a3ac;font-size:12.5px;lette
 
       <button class="btn-ghost res-again" id="againBtn" type="button">다른 사주로 다시 보기</button>
     </section>
+
+    <!-- ══════════ 웹툰 스크롤 ══════════ -->
+    <section class="webtoon" id="webtoon" aria-label="웹툰">
+      <article class="cut">
+        <img src="images/cut1_intro.png" width="864" height="1152" alt="어두운 밤 창가, 달빛과 붉은 무드등 아래 서 있는 여인의 옆모습" decoding="async">
+        <div class="cut-shade"></div>
+        <span class="cut-no">CUT 01</span>
+        <p class="cut-copy">왜 나는 억지로 애써도<br>늘 어긋날까?</p>
+      </article>
+      <article class="cut">
+        <img src="images/cut2_turning.png" width="864" height="1152" alt="도심 야경이 보이는 루프탑 와인바, 주변의 시선이 쏠리는 여인" loading="lazy" decoding="async">
+        <div class="cut-shade"></div>
+        <span class="cut-no">CUT 02</span>
+        <p class="cut-copy">당신의 사주엔 이미<br>남들 없는 <em>무기</em>가 숨어 있어요</p>
+      </article>
+      <article class="cut">
+        <img src="images/cut3_secret.png" width="864" height="1152" alt="붉은 매화 꽃잎이 흩날리는 밤, 거울 속 자신과 마주한 여인" loading="lazy" decoding="async">
+        <div class="cut-shade"></div>
+        <span class="cut-no">CUT 03</span>
+        <p class="cut-copy"><em>도화살 · 홍염살 · 상관</em><br>당신의 진짜 매력 좌표</p>
+      </article>
+    </section>
+
+    <p class="quote">“매력은 꾸미는 게 아니라,<br>켜는 거예요.”<small>별 헤는 밤 SECRET</small></p>
+
+    <!-- ══════════ 스토리형 샘플 후기 ══════════ -->
+    <section class="sec" id="reviews">
+      <div class="sec-head">
+        <p class="kicker">REAL STORIES</p>
+        <h2>먼저 겪은 사람들의 이야기</h2>
+        <p class="sample-badge">샘플 레이아웃 · 오픈 후 실제 후기로 교체 예정</p>
+      </div>
+
+      <article class="review-card">
+        <span class="review-tag">도파민 반응</span>
+        <span class="review-who">가명 · 30대 직장인 J</span>
+        <h3 class="review-title">“썸만 타도 손톱 뜯던 내가, 먼저 흥미를 끊는 쪽이 됐어”</h3>
+        <p class="review-body">답장이 늦으면 밤새 폰을 들여다보는 사람이었어요. 내 사주에 도화는 있는데 시지(時支)에 숨어 있다는 말을 듣고, 내가 밤에 유독 말투가 달라진다는 걸 처음 알았어요. 그 뒤로는 중요한 연락을 일부러 밤에 했어요. 같은 사람이 갑자기 내 속도를 못 따라오더라고요.</p>
+        <div class="review-foot"><span class="stars" aria-hidden="true">★★★★★</span><span>샘플 후기</span></div>
+      </article>
+
+      <article class="review-card">
+        <span class="review-tag">권태기 반전</span>
+        <span class="review-who">가명 · 40대 주부 M</span>
+        <h3 class="review-title">“결혼 8년 차, 남편이 나를 다시 ‘여자’로 봤다”</h3>
+        <p class="review-body">홍염살이라는 말, 처음엔 웃었어요. 그런데 ‘무심한 표정 + 살짝 쏘아보는 눈빛’이 내 무기라는 문장에서 멈췄어요. 애써 웃고 맞춰 주던 걸 멈추고, 원하는 것만 짧게 말하기 시작했어요. 일주일 만에 남편이 먼저 저녁 약속을 잡았어요.</p>
+        <div class="review-foot"><span class="stars" aria-hidden="true">★★★★★</span><span>샘플 후기</span></div>
+      </article>
+
+      <article class="review-card">
+        <span class="review-tag">썸 · 연애 주도권</span>
+        <span class="review-who">가명 · 20대 후반 S</span>
+        <h3 class="review-title">“확신을 주지 말라는 말, 그 문장이 이제 이해돼요”</h3>
+        <p class="review-body">상관이 강한 사람은 재고 따지지 않고 그냥 말하는 순간이 제일 섹시하다고 하더라고요. 저는 늘 표현을 줄이고 눈치만 봤거든요. 좋아한다고 한 번 말하되, 다음 날엔 먼저 연락하지 않았어요. 그 사람이 먼저 ‘나 언제 볼 수 있어?’라고 물었어요.</p>
+        <div class="review-foot"><span class="stars" aria-hidden="true">★★★★★</span><span>샘플 후기</span></div>
+      </article>
+    </section>
+
   </main>
 
   <footer>
@@ -583,7 +582,7 @@ footer .foot-brand{font-family:var(--serif);color:#b7a3ac;font-size:12.5px;lette
 </div>
 
 <!-- ══════════ 하단 고정 CTA 바 ══════════ -->
-<div class="cta-bar" id="ctaBar">
+<div class="cta-bar" id="ctaBar" hidden>
   <div class="cta-price">
     <span class="strike" id="ctaWas">9,900원</span>
     <span class="arrow" aria-hidden="true">→</span>
@@ -1217,7 +1216,7 @@ function scrollToEl(el, offset){
 var state = { gender:"여", cal:"양력", leap:false, result:null, sending:false, applyDone:null };
 var lastFocus = null;
 
-/* ── 첫 3초 팝업 ── */
+/* ── 첫 3초 팝업 (비활성화: #popup hidden·body locked 해제. 되살릴 때 hidden만 빼면 됨) ── */
 function closePopup(){
   var p = $("popup");
   p.classList.add("closing");
@@ -1444,7 +1443,9 @@ function renderResult(input){
   $("applyForm").hidden = false;
   $("formSec").hidden = true;
   $("resultSec").hidden = false;
-  scrollToEl($("resultSec"), 64);
+  $("ctaBar").hidden = false;
+  document.querySelector(".app").classList.add("cta-on");
+  scrollToEl($("resultSec"), 52);
 }
 
 /* ── 폼 제출 ── */
@@ -1505,7 +1506,9 @@ $("againBtn").addEventListener("click", function(){
   $("resultSec").hidden = true;
   $("formSec").hidden = false;
   $("formErr").hidden = true;
-  scrollToEl($("formSec"), 56);
+  $("ctaBar").hidden = true;
+  document.querySelector(".app").classList.remove("cta-on");
+  scrollToEl($("formSec"), 52);
 });
 
 /* ═══════════════════════════════════════════════════════════════
