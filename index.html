@@ -169,7 +169,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .seg{display:flex;gap:4px;padding:4px;background:#0d080c;border:1px solid rgba(255,255,255,.13);border-radius:12px}
 .seg button{flex:1;padding:10px 6px;border-radius:9px;border:0;background:transparent;color:#a3909a;font-size:14.5px;font-weight:600;cursor:pointer}
 .seg button.on{background:linear-gradient(135deg,#ff4560,#c4142e);color:#fff;box-shadow:0 4px 14px rgba(255,46,76,.35)}
-.check{display:flex;align-items:center;gap:9px;font-size:13.5px;color:#c2aeb6;margin-top:10px;cursor:pointer}
+.check,.field label.check{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#c2aeb6;margin:7px 0 0;cursor:pointer}
 .check input{
   -webkit-appearance:none;appearance:none;width:20px;height:20px;margin:0;flex:none;border-radius:6px;
   border:1px solid rgba(255,255,255,.3);background:#0d080c;position:relative;cursor:pointer;transition:all .15s;
@@ -479,7 +479,7 @@ footer .foot-brand{font-family:var(--serif);color:#b7a3ac;font-size:12.5px;lette
     <!-- ══════════ 결과 ══════════ -->
     <section class="res" id="resultSec" hidden aria-live="polite">
       <p class="kicker">YOUR SECRET MAP</p>
-      <h2><span id="resName">당신</span>님의<br>도화 · 홍염 매력 좌표</h2>
+      <h2><span id="resName">당신</span><span id="resHon"></span>의<br>도화 · 홍염 매력 좌표</h2>
       <p class="res-sub" id="resSub"></p>
 
       <div class="chart-card">
@@ -1347,17 +1347,29 @@ function buildTeaser(a, chart){
   return { main: main, bite: bite };
 }
 
+// 받침 유무로 '은/는' 조사 선택 (예: 연기→연기는, 모습→모습은)
+function eunNeun(word){
+  var c = word.charCodeAt(word.length - 1);
+  var hasBatchim = (c >= 0xAC00 && c <= 0xD7A3) && ((c - 0xAC00) % 28 !== 0);
+  return word + (hasBatchim ? "은" : "는");
+}
+// right 문구에 이미 ‘…’ 인용이 있으면 겹쳐 싸지 않는다 (예: ‘선택적 관심’)
+function quoteRight(s){
+  return s.indexOf("‘") >= 0 ? s : "‘" + s + "’";
+}
+
 function buildLockedHTML(a, chart, input){
   var dm = MASTERS[chart.dayStem];
   var d0 = a.dohwaHits.length ? pickStrong(a.dohwaHits) : null;
   var n = esc(input.name);
+  var nNim = input.name === "당신" ? n : n + "님";
   var items = [
     { n:"01", t:"내 사주에 숨은 진짜 도화·홍염 발동 조건",
       b: d0
-        ? n + "님의 도화는 " + POS[d0.pos].name + "에 숨어 있어요. " + POS[d0.pos].when + " 기운이 살아나는 자리예요. 어떤 시간대에, 어떤 말투와 표정을 쓸 때 상대의 눈이 당신에게 멈추는지 — 시·분 단위의 발동 조건까지 짚어 드려요."
-        : n + "님의 도화는 지금 잠들어 있어요. 하지만 특정 대운·세운이 들어오는 순간 깨어나는 ‘숨은 도화’라서, 켜지는 조건을 알면 늦게라도 터뜨릴 수 있어요. 언제, 어떤 자리에서 깨어나는지 짚어 드려요." },
+        ? nNim + "의 도화는 " + POS[d0.pos].name + "에 숨어 있어요. " + POS[d0.pos].when + " 기운이 살아나는 자리예요. 어떤 시간대에, 어떤 말투와 표정을 쓸 때 상대의 눈이 당신에게 멈추는지 — 시·분 단위의 발동 조건까지 짚어 드려요."
+        : nNim + "의 도화는 지금 잠들어 있어요. 하지만 특정 대운·세운이 들어오는 순간 깨어나는 ‘숨은 도화’라서, 켜지는 조건을 알면 늦게라도 터뜨릴 수 있어요. 언제, 어떤 자리에서 깨어나는지 짚어 드려요." },
     { n:"02", t:"억지 연기 대신 써야 할 나의 진짜 플러팅 무기",
-      b: dm.wrong + "은 오히려 역효과예요. " + n + "님에게 통하는 진짜 무기는 ‘" + dm.right + "’. " + a.exprText + " 여기에 어울리는 말투·표정·행동을 상황별로 바로 쓸 수 있게 정리했어요." },
+      b: eunNeun(dm.wrong) + " 오히려 역효과예요. " + nNim + "에게 통하는 진짜 무기는 " + quoteRight(dm.right) + ". " + a.exprText + " 여기에 어울리는 말투·표정·행동을 상황별로 바로 쓸 수 있게 정리했어요." },
     { n:"03", t:"나를 미치게 끌고 가는 운명의 상대 스타일",
       b: "당신을 흔드는 사람은 " + dm.destiny + ". 어떤 말에 약하고 어떤 태도에 무너지는지, 상대의 사주 축까지 맞춰 보는 챕터예요." },
     { n:"04", t:"2027 정미년 연애·도화 폭발 타이밍 월별 달력",
@@ -1376,6 +1388,7 @@ function renderResult(input){
 
   var dm = MASTERS[chart.dayStem];
   $("resName").textContent = input.name;
+  $("resHon").textContent = input.name === "당신" ? "" : "님";
   var dateText;
   if (input.cal === "음력") {
     dateText = "음력 " + input.p.y + "." + pad2(input.p.m) + "." + pad2(input.p.d) + (input.leap ? " (윤달)" : "") +
